@@ -1,0 +1,144 @@
+/* «فاکتور رسمی» manager (M16) — modal + sheet styles. dc-* tokens only. */
+
+.dc-inv-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-inv-patient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #ccd);
+  border-radius: 8px;
+  background: var(--card, #fff);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: start;
+}
+
+.dc-inv-patient:hover {
+  border-color: var(--primary, #0e9aae);
+}
+
+.dc-inv-patient small {
+  color: var(--text-muted, #667);
+}
+
+.dc-inv-hint {
+  color: var(--text-muted, #667);
+  padding: 10px 2px;
+  font-size: 0.85rem;
+}
+
+.dc-inv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-inv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dc-inv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-inv-row {
+  border: 1px solid var(--border, #ccd);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dc-inv-row__main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dc-inv-no {
+  font-weight: 700;
+  direction: ltr;
+}
+
+.dc-inv-date {
+  color: var(--text-muted, #667);
+  font-size: 0.8rem;
+}
+
+.dc-inv-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dc-inv-total {
+  font-size: 0.85rem;
+  direction: ltr;
+}
+
+.dc-inv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px dashed var(--border, #ccd);
+  padding-top: 10px;
+}
+
+.dc-inv-line {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dc-inv-line .dc-input:first-child {
+  flex: 1;
+}
+
+.dc-inv-qty {
+  width: 76px;
+}
+
+.dc-inv-price {
+  width: 140px;
+}
+
+.dc-inv-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dc-inv-sum {
+  margin-inline-start: auto;
+  font-weight: 700;
+  direction: ltr;
+}
+
+/* The printed invoice sheet (PrintDocPanel paper twin). */
+.dc-invoice-sheet .dc-invoice-total-row td,
+.dc-invoice-sheet .dc-invoice-total-row th {
+  font-weight: 700;
+}
+
+.dc-invoice-note {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted, #667);
+}

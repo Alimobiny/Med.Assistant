@@ -1,0 +1,73 @@
+/* ---- DashSection: collapsible, categorized dashboard card ----
+   Same idiom as MedicalHistoryTab's .dc-mh-section (full-width header button,
+   caret pushed to the end, body rendered only when open) — dashboard-scoped.
+   No overflow:hidden on the card (it would clip the hover lift/shadow of the
+   stat cards and quick tiles inside); the header rounds itself instead. */
+.dc-dash-sec-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.dc-dash-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 14px 20px;
+  background: none;
+  border: 0;
+  border-radius: calc(var(--radius) - 1px);
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+  color: var(--text);
+  transition: background .14s;
+}
+.dc-dash-sec-head[aria-expanded='true'] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.dc-dash-sec-head:hover { background: var(--panel-alt); }
+.dc-dash-sec-head:focus-visible { outline: none; box-shadow: inset var(--ring); }
+
+.dc-dash-sec-icon {
+  font-size: 20px !important;
+  color: var(--primary-dark);
+}
+
+.dc-dash-sec-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dc-dash-sec-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-dash-sec-caret {
+  margin-inline-start: auto;
+  font-size: 22px !important;
+  color: var(--text-mute);
+  transition: color .14s;
+}
+.dc-dash-sec-head:hover .dc-dash-sec-caret { color: var(--primary); }
+
+.dc-dash-sec-body {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border-soft);
+}
+/* the card's own padding ends the section — no trailing gap from children */
+.dc-dash-sec-body > :last-child { margin-bottom: 0; }
+
+@media (max-width: 460px) {
+  .dc-dash-sec-head { padding: 12px 14px; }
+  .dc-dash-sec-body { padding: 14px 14px 16px; }
+}

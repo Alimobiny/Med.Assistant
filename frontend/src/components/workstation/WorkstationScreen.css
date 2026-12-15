@@ -1,0 +1,447 @@
+/* «میز کار بالینی» — helpers on top of the shared dc-* system. */
+
+.dc-ws-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.dc-ws-strip__hot {
+  color: var(--danger, #cc3d34);
+}
+
+.dc-ws-strip__link {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.dc-ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dc-ws-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 12px;
+  background: var(--card-bg, #fff);
+}
+
+.dc-ws-card--selected {
+  border-color: var(--info, #0f8fae);
+  box-shadow: 0 0 0 2px var(--info-bg, #e6f4f7);
+}
+
+.dc-ws-card--hot {
+  border-color: var(--danger, #cc3d34);
+}
+
+.dc-ws-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dc-ws-card__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+}
+
+.dc-ws-card__name strong {
+  font-size: 15px;
+}
+
+.dc-ws-card__name small {
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-ws-card__unwatch {
+  background: none;
+  border: 0;
+  color: var(--text-mute, #8a97a0);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.dc-ws-card__unwatch:hover {
+  color: var(--danger, #cc3d34);
+}
+
+.dc-ws-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dc-ws-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-mute, #8a97a0);
+  font-size: 12px;
+}
+
+.dc-ws-card__links {
+  display: inline-flex;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.dc-ws-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px;
+  text-align: center;
+}
+
+.dc-ws-empty__hint {
+  color: var(--text-mute, #8a97a0);
+  font-size: 13px;
+}
+
+/* --- selected patient panel --------------------------------------------- */
+.dc-ws-panel {
+  padding: 16px;
+}
+
+.dc-ws-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.dc-ws-panel__head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.dc-ws-panel__tabs {
+  margin-bottom: 10px;
+}
+
+.dc-ws-panel__mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-inline-start: auto;
+  cursor: pointer;
+}
+
+.dc-ws-panel__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--warn, #c2671f);
+  margin: 0 0 10px;
+}
+
+.dc-ws-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-ws-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+}
+
+.dc-ws-task--overdue {
+  border-color: var(--danger, #cc3d34);
+}
+
+.dc-ws-task__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.dc-ws-task__main small {
+  color: var(--text-mute, #8a97a0);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dc-ws-task__note {
+  color: var(--text, inherit);
+  font-style: italic;
+}
+
+.dc-ws-task__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dc-ws-task__cancel {
+  color: var(--danger, #cc3d34);
+}
+
+/* --- add-patient list / task form ---------------------------------------- */
+.dc-ws-addlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.dc-ws-addlist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+}
+
+.dc-ws-addlist__item:hover {
+  background: var(--info-bg, #e6f4f7);
+}
+
+.dc-ws-addlist__item small {
+  color: var(--text-mute, #8a97a0);
+  margin-inline-start: auto;
+}
+
+.dc-ws-taskform {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-ws-taskform__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .dc-ws-taskform__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dc-ws-taskform__picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+}
+
+.dc-ws-taskform__hint {
+  color: var(--text-mute, #8a97a0);
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+.dc-ws-taskform__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  padding-top: 6px;
+}
+
+.dc-ws-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dc-chip {
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 999px;
+  background: none;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.dc-chip:hover {
+  background: var(--info-bg, #e6f4f7);
+}
+
+.dc-chip--on {
+  background: var(--info-bg, #e6f4f7);
+  border-color: var(--info, #0f8fae);
+  color: var(--info, #0f8fae);
+  font-weight: 700;
+}
+
+.dc-ws-review__ctx {
+  font-size: 13px;
+  color: var(--text-mute, #8a97a0);
+  margin: 0 0 10px;
+}
+
+/* --- مرکز پیگیری (attention center) ---------------------------------- */
+
+.dc-attention {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+}
+
+.dc-attention__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dc-attention__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+  color: inherit;
+}
+
+.dc-attention__counts {
+  font-size: 12px;
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-attention__counts--ok {
+  color: var(--ok, #2e9e5b);
+}
+
+.dc-attention__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-attention__lead select {
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5ebee);
+  background: var(--card, #fff);
+  color: inherit;
+}
+
+.dc-attention__body {
+  margin-top: 10px;
+  border-top: 1px dashed var(--border, #e5ebee);
+  padding-top: 8px;
+}
+
+.dc-attention__sec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 10px 0 6px;
+}
+
+.dc-attention__sec--hot {
+  color: var(--danger, #c0392b);
+}
+
+.dc-attention__sec--review {
+  color: var(--purple, #7c4dbe);
+}
+
+.dc-attention__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.dc-attention__row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: right;
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg, #f4f7f8);
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dc-attention__row:hover {
+  border-color: var(--info, #0f8fae);
+}
+
+.dc-attention__row small {
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-attention__badges {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Task row highlighted by a notification deep-link click. */
+.dc-ws-task--highlight {
+  outline: 2px solid var(--info, #0f8fae);
+  outline-offset: 2px;
+}

@@ -1,0 +1,106 @@
+/* Print styles.
+   Without these, window.print() renders the whole app — sidebar, topbar, glass
+   cards, screen-size fonts and buttons — so a finance report sprawls across many
+   pages. Here we strip the app chrome and print only a compact, black-on-white
+   report that fits far more rows per page. */
+
+/* Blocks that exist purely for print (a report header) are hidden on screen. */
+.dc-print-only { display: none; }
+
+@media print {
+  @page { margin: 12mm 10mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    /* Let the browser render its own compact default; the app's 14px is large
+       for paper. */
+    font-size: 11px !important;
+  }
+
+  /* App chrome and anything interactive — gone. */
+  .dc-bg-layer,
+  .dc-sidebar,
+  .dc-sidebar-backdrop,
+  .dc-topbar,
+  .dc-modal-overlay,
+  .dc-toast,
+  .dc-notif,
+  .dc-page-actions,
+  .dc-tabs,
+  .dc-filter-row,
+  .dc-finance-summary-line,
+  .dc-stat-grid {
+    display: none !important;
+  }
+
+  /* Collapse the flex shell (sidebar + main) to a plain, full-width flow. */
+  .dc-app,
+  .dc-main { display: block !important; min-height: 0 !important; }
+  .dc-content { padding: 0 !important; }
+
+  /* The report container: no card chrome, no clipped scroll. */
+  .dc-card {
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #fff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .dc-page-header { margin: 0 0 6px !important; border: 0 !important; }
+  .dc-page-header::before { display: none !important; }
+  .dc-page-header h1 { font-size: 15px !important; color: #000 !important; }
+  .dc-page-header p { display: none !important; }
+
+  /* Force the responsive card-table back to a real table for print (its stacked
+     card mode is only meant for narrow screens, and paper is not one). */
+  .dc-table--cards,
+  .dc-table--cards thead,
+  .dc-table--cards tbody { display: revert !important; }
+  .dc-table--cards tr { display: table-row !important; }
+  .dc-table--cards td { display: table-cell !important; }
+  .dc-table--cards td::before { content: none !important; }
+
+  /* Compact, bordered, black-on-white table that packs the page. */
+  .dc-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 10px !important;
+  }
+  .dc-table th,
+  .dc-table td {
+    padding: 3px 6px !important;
+    border: 0.5pt solid #999 !important;
+    color: #000 !important;
+    background: #fff !important;
+    white-space: normal !important;
+    text-align: start;
+  }
+  .dc-table thead th { background: #eee !important; font-weight: 700; }
+  /* Repeat the header on every printed page and don't split a row across pages. */
+  .dc-table thead { display: table-header-group !important; }
+  .dc-table tr { break-inside: avoid; }
+  .dc-table tbody tr:nth-child(even) td { background: #f5f5f5 !important; }
+
+  /* Drop the row-action column entirely (edit/delete make no sense on paper). */
+  .dc-table th:last-child:empty,
+  .dc-table td[data-label=""] { display: none !important; }
+
+  /* Coloured amounts → black to save toner; the +/− sign still shows direction. */
+  .dc-table td[data-label="مبلغ"],
+  .dc-table td[data-label="مانده بدهی"] { color: #000 !important; font-weight: 700; }
+
+  /* Avatars/links inside cells print as plain text. */
+  .dc-table a { color: #000 !important; text-decoration: none !important; }
+  .dc-table .dc-avatar { display: none !important; }
+
+  /* The print-only report header. */
+  .dc-print-only { display: block !important; }
+  .dc-print-head { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1.5pt solid #000; }
+  .dc-print-title { display: flex; justify-content: space-between; align-items: baseline; }
+  .dc-print-title strong { font-size: 15px; }
+  .dc-print-title span { font-size: 12px; }
+  .dc-print-meta { display: flex; justify-content: space-between; gap: 16px; font-size: 10px; color: #333; margin-top: 4px; }
+  .dc-print-totals { font-size: 11px; font-weight: 700; margin-top: 5px; }
+}

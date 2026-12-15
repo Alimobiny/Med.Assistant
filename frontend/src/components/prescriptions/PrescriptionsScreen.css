@@ -1,0 +1,215 @@
+/* «دارو و نسخه» — allergy/condition banner, warning cards, and the form. */
+
+/* Allergy / condition chips — the standing safety context of the patient. */
+.dc-rx-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--panel-alt);
+  margin-bottom: 14px;
+}
+.dc-rx-banner-row { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.dc-rx-banner-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.dc-rx-banner-label .material-symbols-outlined { font-size: 17px; }
+.dc-rx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-rx-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.dc-rx-chip--allergy { background: var(--danger-bg); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
+.dc-rx-chip--condition { background: var(--info-bg, var(--primary-soft)); color: var(--primary-dark); border: 1px solid var(--border-soft); }
+
+/* Standing «هشدارهای جاری» strip above the table. */
+.dc-rx-standing { margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+.dc-rx-standing-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--warn);
+}
+.dc-rx-standing-title .material-symbols-outlined { font-size: 19px; }
+
+/* One warning = one colored card. major=red, moderate=amber, minor=gray. */
+.dc-rx-warning {
+  border: 1px solid var(--border-soft);
+  border-inline-start: 4px solid var(--text-mute);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--panel);
+}
+.dc-rx-warning-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dc-rx-warning-head strong { font-size: 13px; }
+.dc-rx-warning-kind { font-size: 11.5px; font-weight: 700; color: var(--text-mute); }
+.dc-rx-warning-detail { margin: 0; font-size: 12.5px; color: var(--text-soft); }
+.dc-rx-warning-advice { margin: 0; font-size: 12.5px; font-weight: 700; }
+
+/* X-tier (contraindicated / اجتناب از ترکیب) — visually ABOVE major: full
+   danger border + block icon energy, unmistakable in both themes. */
+.dc-rx-warning--contraindicated {
+  border-color: var(--danger);
+  border-inline-start: 5px solid var(--danger);
+  background: var(--danger-bg);
+}
+.dc-rx-warning--contraindicated .dc-rx-warning-head strong::before {
+  content: '⛔ ';
+}
+.dc-rx-warning--contraindicated .dc-rx-warning-advice { color: var(--danger); }
+
+.dc-rx-warning--major { border-inline-start-color: var(--danger); background: var(--danger-bg); }
+.dc-rx-warning--major .dc-rx-warning-advice { color: var(--danger); }
+.dc-rx-warning--moderate { border-inline-start-color: var(--warn); background: var(--warn-bg); }
+.dc-rx-warning--moderate .dc-rx-warning-advice { color: var(--warn); }
+.dc-rx-warning--minor { border-inline-start-color: var(--text-mute); background: var(--panel-alt); }
+.dc-rx-warning--minor .dc-rx-warning-advice { color: var(--text-mute); }
+
+/* Unknown-drug notice (known === false). */
+.dc-rx-unknown {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.dc-rx-unknown .material-symbols-outlined { font-size: 18px; }
+.dc-rx-ok { margin: 0; font-size: 12.5px; color: var(--success); font-weight: 600; }
+
+/* New-prescription form. */
+.dc-rx-form { padding: 16px; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.dc-rx-form-title { margin: 0 0 2px; font-size: 14.5px; }
+.dc-rx-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; }
+.dc-rx-form-buttons { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dc-rx-caption { font-size: 12px; color: var(--text-mute); font-weight: 600; }
+/* M17 — under the «فعال» badge of a row whose recorded course has run out:
+   still open in the record, but no longer a current medication. */
+.dc-rx-course-ended { margin-top: 4px; font-size: 11.5px; font-weight: 600; color: var(--warn); max-width: 240px; }
+.dc-rx-check-result { display: flex; flex-direction: column; gap: 8px; }
+
+/* Live drug-name suggestions under the input — the dc-ws-addlist idiom
+   (WorkstationScreen.css), copied with the dc-rx- prefix so this screen owns
+   its styles instead of importing another screen's css. In normal flow (not
+   a floating popup) exactly like the house list; --active = keyboard cursor.
+   Wraps because the grid cell can be as narrow as 170px. */
+.dc-rx-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.dc-rx-suggest__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+}
+.dc-rx-suggest__item:hover,
+.dc-rx-suggest__item--active {
+  background: var(--info-bg);
+}
+.dc-rx-suggest__item--active { border-color: var(--primary); }
+.dc-rx-suggest__item strong { min-width: 0; overflow-wrap: anywhere; }
+.dc-rx-suggest__class {
+  margin-inline-start: auto;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-mute);
+  border: 1px solid var(--border-soft);
+  background: var(--panel-alt);
+}
+/* Third suggestion line — the class's common side effects. Forces its own
+   full-width row under the name/dose/class line (flex-basis:100%), muted and
+   single-line truncated; the full text lives in the title tooltip. */
+.dc-rx-suggest__effects {
+  flex-basis: 100%;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The drug's «کاربرد» (indication) line — same full-width muted pattern as the
+   effects line, so the prescriber sees what the drug is FOR at a glance. */
+.dc-rx-suggest__indication {
+  flex-basis: 100%;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Class-level side-effect info box in the check result: the candidate's class
+   common (شایع) + serious (نادر اما مهم) summaries. Advisory info, so it sits
+   between the unknown-drug notice and the warning cards, visually neutral. */
+.dc-rx-class-effects {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dc-rx-class-effects-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-soft);
+}
+.dc-rx-class-effects-title .material-symbols-outlined { font-size: 17px; }
+/* Lead line of the info box: the candidate's own «کاربرد» phrase — comes before
+   the class adverse-effect lines. */
+.dc-rx-class-effects-indication { margin: 0; font-size: 12.5px; color: var(--text-soft); }
+.dc-rx-class-effects-common,
+.dc-rx-class-effects-serious { margin: 0; font-size: 12.5px; color: var(--text-soft); }
+.dc-rx-class-effects-serious { font-weight: 600; }
+
+/* Row actions («اتمام» / «لغو») — compact buttons, no badge styling. */
+.dc-rx-actions { display: flex; gap: 6px; }
+.dc-rx-action { padding: 5px 10px; font-size: 12px; }
+.dc-rx-action--cancel { color: var(--danger); border-color: var(--danger-bg); }
+.dc-rx-action--cancel:hover { background: var(--danger-bg); }
+
+/* Historical (completed/cancelled) section — deliberately muted. */
+.dc-rx-history { margin-top: 14px; opacity: .88; }
+.dc-rx-history-title { margin: 8px 12px 4px; font-size: 13px; color: var(--text-soft); }

@@ -1,0 +1,71 @@
+.dc-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(47, 224, 192, .40), transparent 42%),
+    radial-gradient(circle at 88% 84%, rgba(27, 182, 207, .38), transparent 46%),
+    radial-gradient(circle at 40% 40%, #10424f, #071f26 68%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+/* faint oversized tooth watermark behind the card */
+.dc-login::after {
+  content: '';
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 42% 58% 55% 45% / 55% 45% 55% 45%;
+  border: 2px solid rgba(255,255,255,.05);
+  inset-inline-end: -180px;
+  bottom: -220px;
+  pointer-events: none;
+}
+
+.dc-login-card {
+  width: 100%;
+  max-width: 372px;
+  background: var(--panel-glass);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.4);
+  position: relative;
+  z-index: 1;
+}
+html[data-theme='dark'] .dc-login-card { border-color: rgba(255,255,255,.08); }
+
+@media (max-width: 420px) {
+  .dc-login-card { padding: 28px 22px; }
+}
+
+.dc-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 28px;
+}
+.dc-login-brand .material-symbols-outlined {
+  background: var(--grad-brand);
+  color: #05231f;
+  border-radius: 14px;
+  padding: 11px;
+  font-size: 27px;
+  box-shadow: 0 10px 24px rgba(47, 224, 192, .35);
+}
+.dc-login-brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.dc-login-brand p { margin: 3px 0 0; font-size: 12px; color: var(--text-mute); }
+
+.dc-login-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,511 @@
+/* «پرتال بیمار» — the patient app's standalone chrome: a simple top header,
+   a tab bar, a centered ~720px column. Mobile-first, RTL-native, tokens only
+   (dc-* design system + the portal's own dc-portal-* classes). */
+
+.dc-portal {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- header ------------------------------------------------------------------ */
+.dc-portal-header {
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.dc-portal-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dc-portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.dc-portal-brand .material-symbols-outlined {
+  font-size: 22px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 10px;
+  padding: 7px;
+  flex-shrink: 0;
+}
+.dc-portal-brand strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-portal-brand span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-mute);
+}
+.dc-portal-header-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dc-portal-hello { font-size: 12px; font-weight: 700; color: var(--text-soft); }
+.dc-portal-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-soft);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.dc-portal-logout:hover { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-bg); }
+.dc-portal-logout .material-symbols-outlined { font-size: 17px; }
+
+/* --- tab navigation ---------------------------------------------------------- */
+.dc-portal-nav {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 10px;
+}
+.dc-portal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: var(--text-mute);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+.dc-portal-tab .material-symbols-outlined { font-size: 18px; }
+.dc-portal-tab:hover { color: var(--primary-dark); }
+.dc-portal-tab.active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary);
+  font-weight: 800;
+}
+
+/* --- content column ---------------------------------------------------------- */
+.dc-portal-main { flex: 1; width: 100%; }
+.dc-portal-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dc-portal-page-title {
+  margin: 4px 0 -4px;
+  font-size: 17px;
+  font-weight: 800;
+}
+/* A page title with a trailing action (e.g. «به‌روزرسانی»). */
+.dc-portal-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dc-portal-titlebar .dc-portal-page-title { margin: 0; }
+
+/* --- cards & rows ------------------------------------------------------------- */
+.dc-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.dc-portal-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.dc-portal-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dc-portal-card-title .material-symbols-outlined { font-size: 19px; color: var(--primary); }
+.dc-portal-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.dc-portal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+}
+.dc-portal-row strong { font-size: 13px; }
+.dc-portal-row-sub { font-size: 12px; color: var(--text-mute); line-height: 1.8; }
+.dc-portal-bp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.dc-portal-empty {
+  margin: 4px 0;
+  padding: 14px 12px;
+  text-align: center;
+  color: var(--text-mute);
+  font-size: 12.5px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* soft status chips (portal tones — gentle, never alarming) */
+.dc-portal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.dc-portal-chip--warn { background: var(--warn-bg); color: var(--warn); }
+.dc-portal-chip--success { background: var(--success-bg); color: var(--success); }
+.dc-portal-chip--danger { background: var(--danger-bg); color: var(--danger); }
+.dc-portal-chip--muted { background: var(--border-soft); color: var(--text-mute); }
+
+/* --- states (loading / error) -------------------------------------------------- */
+.dc-portal-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 34px 12px;
+  color: var(--text-mute);
+  font-size: 13px;
+}
+.dc-portal-loading .material-symbols-outlined { font-size: 21px; animation: dc-portal-spin 1.1s linear infinite; }
+@keyframes dc-portal-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .dc-portal-loading .material-symbols-outlined { animation: none; }
+}
+.dc-portal-errorbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.dc-portal-errorbox .material-symbols-outlined { font-size: 28px; color: var(--danger); }
+
+/* --- login -------------------------------------------------------------------- */
+.dc-portal-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 14% 10%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 44%),
+    radial-gradient(circle at 88% 86%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 46%),
+    var(--bg);
+}
+.dc-portal-login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 30px 26px;
+}
+.dc-portal-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.dc-portal-login-brand .material-symbols-outlined {
+  background: var(--grad-brand);
+  color: #05231f;
+  border-radius: 13px;
+  padding: 10px;
+  font-size: 25px;
+}
+.dc-portal-login-brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
+.dc-portal-login-brand p { margin: 3px 0 0; font-size: 11.5px; color: var(--text-mute); }
+.dc-portal-help { font-size: 11.5px; color: var(--text-mute); line-height: 1.8; }
+.dc-portal-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+.dc-portal-ltr { direction: ltr; text-align: start; font-variant-numeric: tabular-nums; }
+
+/* --- messages ----------------------------------------------------------------- */
+.dc-portal-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding: 4px 2px 10px;
+}
+/* In an RTL column, flex-end is the LEFT side: the clinic's replies sit there,
+   with their "tail" corner at the top-left (inline-end). */
+.dc-portal-msg {
+  align-self: flex-end;
+  max-width: 86%;
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 15px;
+  border-start-end-radius: 4px;
+  padding: 9px 13px;
+}
+/* The patient's own bubbles: right-aligned (flex-start in RTL), tail at the
+   top-right (inline-start). */
+.dc-portal-msg--me {
+  align-self: flex-start;
+  background: var(--primary-soft);
+  border-color: var(--primary-softer);
+  border-start-end-radius: 15px;
+  border-start-start-radius: 4px;
+}
+.dc-portal-msg p { margin: 0 0 4px; font-size: 13.5px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+.dc-portal-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  font-variant-numeric: tabular-nums;
+}
+.dc-portal-msg-meta .material-symbols-outlined { font-size: 14px; }
+.dc-portal-msg-meta .seen { color: var(--primary); }
+.dc-portal-compose { display: flex; flex-direction: column; gap: 8px; }
+.dc-portal-compose-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dc-portal-counter { font-size: 11px; color: var(--text-mute); font-variant-numeric: tabular-nums; }
+.dc-portal-send { margin-inline-start: auto; }
+
+/* --- forms -------------------------------------------------------------------- */
+.dc-portal-form { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.dc-portal-form h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dc-portal-form h3 .material-symbols-outlined { font-size: 19px; color: var(--primary); }
+.dc-portal-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 0 12px;
+}
+.dc-portal-form-actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+.dc-portal-hint { font-size: 11.5px; color: var(--text-mute); line-height: 1.8; }
+
+/* --- request list -------------------------------------------------------------- */
+.dc-portal-req { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.dc-portal-req-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dc-portal-req-head strong { font-size: 13px; }
+.dc-portal-req-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.9;
+  background: var(--panel-alt);
+  border-radius: 10px;
+  padding: 8px 11px;
+}
+.dc-portal-req-appt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--success);
+  font-weight: 700;
+}
+.dc-portal-req-appt .material-symbols-outlined { font-size: 17px; }
+
+/* --- vitals history -------------------------------------------------------------- */
+.dc-portal-vitals-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+}
+.dc-portal-vitals-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dc-portal-vitals-row-head b { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.dc-portal-vitals-values { font-size: 13px; font-weight: 700; }
+.dc-portal-vitals-note { font-size: 11.5px; color: var(--text-mute); }
+
+/* --- files & inline confirms (M13) ------------------------------------------------- */
+/* The per-row action strip («دیدن» / «حذف»). */
+.dc-portal-file-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dc-portal-file-actions .dc-btn { padding: 6px 12px; font-size: 12px; }
+/* An inline destructive confirm (file delete, appointment cancel): the warning
+   sentence + the yes/no pair, soft red like the login error box. */
+.dc-portal-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.dc-portal-inline-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* --- M16: آموزش سلامت + فاکتور در پرتال --------------------------------- */
+
+.dc-portal-education {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-portal-pagehint {
+  margin: 0;
+  color: var(--text-muted, #667);
+  font-size: 0.85rem;
+}
+
+.dc-portal-eduitem__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: start;
+}
+
+.dc-portal-eduitem__title {
+  font-weight: 700;
+  flex: 1;
+  color: var(--text, #223);
+}
+
+.dc-portal-eduitem__date {
+  color: var(--text-muted, #667);
+  font-size: 0.75rem;
+}
+
+.dc-portal-eduitem__body p {
+  margin: 8px 0 4px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.dc-portal-eduitem__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.dc-portal-eduitem__sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--primary, #0e9aae);
+  text-decoration: none;
+  border: 1px solid var(--border, #ccd);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+
+.dc-portal-muted {
+  color: var(--text-muted, #667);
+}
+
+.dc-portal-invoice summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dc-portal-invoice summary::-webkit-details-marker {
+  display: none;
+}
+
+.dc-portal-invoice summary::before {
+  content: '▸';
+  color: var(--primary, #0e9aae);
+}
+
+.dc-portal-invoice[open] summary::before {
+  content: '▾';
+}
+
+.dc-portal-invoice-lines {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}

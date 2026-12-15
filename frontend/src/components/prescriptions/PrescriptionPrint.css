@@ -1,0 +1,88 @@
+/* «چاپ نسخه» — the printable prescription sheet feature.
+   All print-feature styling lives here. The house print convention is
+   src/styles/print.css: app chrome is stripped inside @media print and
+   .dc-print-only blocks (hidden on screen) become the paper output — the same
+   technique FinanceScreen uses. Here we additionally scope away every OTHER
+   section of this screen under .dc-rx-screen (the PrescriptionsScreen root
+   wrapper class), so only the prescription sheet reaches paper. All rules are
+   namespaced to this screen; no other screen's printout is affected. */
+
+/* On screen: the bar hosting the «چاپ نسخه» button (never printed itself). */
+.dc-rx-print-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media print {
+  /* ONLY the prescription sheet prints. print.css already hides the app
+     chrome (sidebar/topbar) and the .dc-filter-row patient picker; here the
+     screen's own header and every on-screen section go too. */
+  .dc-rx-screen .dc-page-header,
+  .dc-rx-screen .dc-rx-print-bar,
+  .dc-rx-screen .dc-rx-banner,
+  .dc-rx-screen .dc-rx-standing,
+  .dc-rx-screen .dc-rx-active-card,
+  .dc-rx-screen .dc-rx-history,
+  .dc-rx-screen .dc-rx-form,
+  .dc-rx-screen .dc-enc-empty {
+    display: none !important;
+  }
+
+  /* The formal sheet: black on white, A4-ish width, RTL (dir comes from
+     <html>). Explicit ink/paper colours — never theme variables — so the
+     printout is toner-friendly and photocopier-safe. */
+  .dc-rx-sheet {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12px;
+    max-width: 190mm;
+    margin: 0 auto;
+  }
+
+  /* The head is the shared letterhead (common/PrintLetterhead.css). */
+
+  .dc-rx-sheet-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 11px;
+    margin: 8px 0 10px;
+  }
+
+  /* Reuses the house .dc-table print styling (bordered, black-on-white,
+     header repeated per page) from print.css; only sizes are tuned. */
+  .dc-rx-sheet-table { font-size: 11px; }
+  .dc-rx-sheet-table td { color: #000 !important; }
+
+  .dc-rx-sheet-sign {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 18px;
+  }
+  .dc-rx-sheet-prescriber { font-size: 12px; }
+  .dc-rx-sheet-prescriber-label { color: #333; margin-inline-end: 6px; }
+  /* The blank stamp box lands at the visual LEFT of the RTL row (flex end):
+     the conventional corner for مهر و امضا on a Persian letterhead. */
+  .dc-rx-sheet-stamp {
+    width: 45mm;
+    height: 20mm;
+    border: 1pt dashed #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #333;
+  }
+
+  .dc-rx-sheet-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 5px;
+    border-top: 0.5pt solid #999;
+    font-size: 9px;
+    color: #333;
+  }
+}

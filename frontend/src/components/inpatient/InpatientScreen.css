@@ -1,0 +1,156 @@
+/* «بستری و تحویل شیفت» — the admissions board: tabs, patient cards, the
+   handover timeline and the two modals' inner layout. */
+
+.dc-ip-screen { display: flex; flex-direction: column; gap: 14px; }
+
+/* --- tabs ------------------------------------------------------------------ */
+.dc-ip-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--panel-alt);
+  width: fit-content;
+}
+.dc-ip-tab {
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  padding: 7px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.dc-ip-tab.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 4px rgb(0 0 0 / 8%); }
+
+/* --- board cards ------------------------------------------------------------ */
+.dc-ip-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.dc-ip-card { display: flex; flex-direction: column; gap: 9px; }
+.dc-ip-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dc-ip-card-title { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.dc-ip-card-title .material-symbols-outlined { font-size: 20px; color: var(--primary); }
+.dc-ip-card-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-ip-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.dc-ip-reason { margin: 0; font-size: 13px; line-height: 1.9; color: var(--text); }
+.dc-ip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.dc-ip-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.dc-ip-meta .material-symbols-outlined { font-size: 15px; }
+.dc-ip-summary {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text-soft);
+  border-top: 1px dashed var(--border-soft);
+  padding-top: 8px;
+}
+.dc-ip-actions { display: flex; gap: 8px; margin-top: 2px; }
+.dc-ip-action { padding: 6px 14px; font-size: 13px; }
+.dc-ip-action--discharge { color: var(--danger); }
+
+/* --- empty state ------------------------------------------------------------ */
+.dc-ip-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 16px;
+  color: var(--text-soft);
+  text-align: center;
+}
+.dc-ip-empty .material-symbols-outlined { font-size: 30px; opacity: 0.7; }
+
+/* --- the admit form card ------------------------------------------------------ */
+.dc-ip-form { display: flex; flex-direction: column; gap: 10px; }
+.dc-ip-form-title { margin: 0; font-size: 14px; }
+.dc-ip-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dc-ip-form-buttons { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 640px) { .dc-ip-form-grid { grid-template-columns: 1fr; } }
+
+/* --- handover panel (inside the modal) ---------------------------------------- */
+.dc-ip-handover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--text-soft);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 10px;
+}
+.dc-ip-timeline { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; }
+.dc-ip-note {
+  border: 1px solid var(--border-soft);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--panel-alt);
+}
+.dc-ip-note-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dc-ip-note-head strong { font-size: 12px; }
+.dc-ip-note-stamp { margin-inline-start: auto; font-size: 11px; color: var(--text-soft); }
+.dc-ip-note-body { margin: 0; font-size: 13px; line-height: 1.9; white-space: pre-wrap; }
+
+.dc-ip-note-form {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 10px;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dc-ip-note-form-row { max-width: 180px; }
+.dc-ip-note-input { resize: vertical; min-height: 44px; }
+.dc-ip-note-form-buttons { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dc-ip-caption { font-size: 11px; color: var(--text-soft); }
+.dc-ip-caption--closed { background: var(--panel-alt); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 10px; }
+
+/* --- M16: راند روزانهٔ چاپی ------------------------------------------------ */
+
+/* On screen the sheet never shows; on paper it REPLACES the on-screen chrome
+   (the global print.css already strips sidebar/topbar/modals). */
+.dc-ip-roundsheet {
+  display: none;
+}
+
+@media print {
+  .dc-ip-screen:has(.dc-ip-roundsheet) > *:not(.dc-ip-roundsheet) {
+    display: none;
+  }
+  .dc-ip-roundsheet {
+    display: block;
+  }
+  .dc-ip-roundsheet h2 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+  }
+  .dc-ip-roundfoot {
+    margin-top: 18px;
+    font-size: 0.85rem;
+  }
+}

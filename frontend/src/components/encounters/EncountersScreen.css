@@ -1,0 +1,84 @@
+/* «ویزیت‌های بالینی» — small helpers on top of the shared dc-* system. */
+
+/* The empty state: a quiet card, not a bare line. */
+.dc-enc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  color: var(--text-mute, #8a97a0);
+  text-align: center;
+}
+
+.dc-enc-code {
+  display: block;
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-enc-complaint {
+  max-width: 320px;
+}
+
+.dc-enc-updated {
+  color: var(--text-mute, #8a97a0);
+  white-space: nowrap;
+}
+
+/* Form: pair the date/time and doctor/status fields on wide screens. */
+.dc-enc-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .dc-enc-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Detail modal. */
+.dc-enc-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dc-enc-detail-date,
+.dc-enc-detail-doctor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-enc-sec {
+  padding: 10px 0;
+  border-top: 1px solid var(--border, #e5ebee);
+}
+
+.dc-enc-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dc-enc-sec-body p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.dc-enc-detail-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #e5ebee);
+  color: var(--text-mute, #8a97a0);
+  font-size: 12px;
+}

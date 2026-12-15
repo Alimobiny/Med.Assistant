@@ -1,0 +1,225 @@
+/* «ویزیت‌ها و پیگیری‌ها» — the connected visit flow inside the patient record. */
+
+.dc-visits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-visits-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dc-visits-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+
+.dc-visits-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-visits-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--text-soft, #5c6f78);
+}
+
+.dc-visits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dc-visits-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+  background: var(--cards, #fff);
+}
+
+.dc-visits-item.overdue {
+  border-color: var(--danger, #cc3d34);
+}
+
+.dc-visits-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+button.dc-visits-main:hover strong { color: var(--accent, #0e9aae); }
+
+.dc-visits-main small {
+  color: var(--text-mute, #8a97a0);
+  font-size: 11.5px;
+}
+
+/* Requests can carry their recorded results inline. */
+.dc-visits-item--col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dc-visits-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dc-visits-results {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dc-visits-results li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--bg, #f7fafb);
+  font-size: 12px;
+}
+
+.dc-visits-results li.abnormal {
+  background: var(--danger-bg, #fdeceb);
+}
+
+.dc-visits-res-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dc-visits-res-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dc-visits-hint {
+  background: var(--bg, #f7fafb);
+  border: 1px solid var(--border-soft, #eef2f4);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--text-soft, #5c6f78);
+  margin: 0 0 12px;
+}
+
+/* «روند آزمایش‌ها» — collapsible numeric-trend block under the requests. */
+.dc-visits-trends-bar {
+  flex-wrap: wrap;
+}
+
+.dc-visits-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dc-visits-collapse:hover {
+  color: var(--accent, #0e9aae);
+}
+
+.dc-visits-trends {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-visits-trend {
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+  background: var(--cards, #fff);
+  padding: 10px 12px;
+}
+
+.dc-visits-trend-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .dc-visits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* P1-2: «از سند استخراج شد» — dismissible review card for the assistant
+   draft's extra/flags after proceeding into the visit form. Copy-only; the
+   card itself never writes to the record. */
+.dc-visits-review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.dc-visits-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dc-visits-review-flags ul,
+.dc-visits-review-sec ul {
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+  font-size: 13px;
+}
+
+.dc-visits-review-flags {
+  font-size: 13px;
+}
+
+.dc-visits-review-sec {
+  border-top: 1px dashed var(--border, #e5ebee);
+  padding-top: 8px;
+}
+
+.dc-visits-review-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}

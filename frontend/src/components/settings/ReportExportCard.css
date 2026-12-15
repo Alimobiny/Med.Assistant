@@ -1,0 +1,39 @@
+/* «گزارش‌گیری» — the print preview of the comprehensive report (M11.2).
+   The on-screen panel reuses the shared doc kit (common/PrintLetterhead.css:
+   .dc-doc-panel / .dc-doc-paper / .dc-doc-sheet); only this card's own layout
+   and its scoped print deny-list live here. */
+
+/* The preview block sits inside the export card (a sub-section of it, like
+   the backup blocks above), separated by a rule rather than nested card
+   chrome. */
+.dc-report-preview {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Wide report tables (بیماران has 20+ columns) need the full card width on
+   screen; the kit's 190mm paper cap is a print concern and stays for paper. */
+.dc-report-preview .dc-doc-paper {
+  max-width: none;
+}
+
+@media print {
+  /* While the preview sheet is mounted, ReportExportCard marks <body> with
+     dc-print-reports (the PatientPrints.css pattern). print.css already strips
+     the app chrome (sidebar/topbar/toasts); here the SETTINGS screen's own
+     content goes too — the page header and the whole settings grid, this card
+     included. The sheet itself is portaled to <body>, outside every hidden
+     ancestor, so only it reaches paper. */
+  body.dc-print-reports .dc-page-header,
+  body.dc-print-reports .dc-settings-grid {
+    display: none !important;
+  }
+
+  /* One section per page-ish block: every section after the first starts on a
+     fresh page; a long table inside it just flows across pages, and print.css
+     repeats its header row on each one. */
+  .dc-report-sheet .dc-report-block + .dc-report-block {
+    break-before: page;
+  }
+}

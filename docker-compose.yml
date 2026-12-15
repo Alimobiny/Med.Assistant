@@ -1,0 +1,47 @@
+# DentClinic — PRODUCTION (real clinic data).
+#
+#   docker compose up -d --build     start / update
+#   docker compose logs -f           watch the logs
+#   docker compose down              stop (data survives — it lives in the volume)
+#
+# Then open http://localhost:4000. On first boot the app prints a random,
+# one-time admin password to the container logs (docker compose logs) — there
+# is NO default password, and a password change is forced at first login.
+#
+# For a demo/testing instance with fake patients, use docker-compose.demo.yml
+# instead — this file never seeds sample data.
+
+services:
+  dentclinic:
+    build: .
+    image: dentclinic:latest
+    container_name: dentclinic
+    restart: unless-stopped
+    # PID 1 reaper, so the container stops cleanly instead of being killed.
+    init: true
+    ports:
+      - "4000:4000"
+    environment:
+      # Never seed fake patients into a real clinic's database.
+      SEED_SAMPLE: "0"
+      # Set to "1" once this is served over HTTPS (behind a reverse proxy) so the
+      # auth cookies carry the Secure flag. Leave "0" for plain-HTTP LAN use, or
+      # the browser silently drops them and nobody can log in.
+      # برای هر استقرار روی شبکه/TLS (پشت reverse proxy) حتماً "1" بگذارید.
+      COOKIE_SECURE: "0"
+      # Optional: pin the JWT signing secret. If unset, one is generated on first
+      # boot and kept in the volume (data/jwt.secret) — which is fine.
+      # JWT_SECRET: "replace-me-with-a-long-random-string"
+      # Session length. The clinic tab stays logged in as long as it is used
+      # within AUTH_REFRESH_DAYS (sliding — the frontend renews it while open).
+      # Raise these if you want even fewer logins; defaults are 30 min / 30 days.
+      # AUTH_ACCESS_MINUTES: "30"
+      # AUTH_REFRESH_DAYS: "30"
+    volumes:
+      # THE important line: the SQLite DB, every uploaded X-ray/photo and the JWT
+      # secret live here. Without this volume they are all destroyed whenever the
+      # container is recreated (i.e. on every single update).
+      - dentclinic-data:/app/backend/data
+
+volumes:
+  dentclinic-data:

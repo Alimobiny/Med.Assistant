@@ -1,0 +1,47 @@
+/* «ورود بیماران از فایل» — PatientImportModal. The drop zone reuses the
+   .dc-file-drop styles from PatientsScreen.css (the only screen that opens
+   this modal); everything below is import-specific. */
+.dc-import-help { font-size: 12.5px; color: var(--text-soft); line-height: 1.9; margin-bottom: 12px; }
+.dc-import-help p { margin: 0 0 6px; }
+
+.dc-import-error {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--danger-bg); color: var(--danger);
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+  font-size: 13px; line-height: 1.8;
+}
+
+.dc-import-file { display: flex; align-items: center; gap: 6px; color: var(--text-soft); font-size: 13px; margin-bottom: 10px; }
+.dc-import-file .material-symbols-outlined { color: var(--primary); }
+.dc-import-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.dc-import-note { margin: 0 0 10px; font-size: 12px; color: var(--text-mute); }
+
+.dc-import-table-wrap {
+  max-height: 48vh; overflow: auto;
+  border: 1px solid var(--border-soft); border-radius: 10px;
+  overscroll-behavior: contain;
+}
+.dc-import-table th { position: sticky; top: 0; z-index: 1; }
+.dc-import-table td { vertical-align: top; }
+.dc-import-table .dc-import-name { white-space: normal; min-width: 120px; }
+/* Green = will be imported, red = skipped; a start-edge stripe keeps the
+   tint readable in both themes. */
+.dc-import-table tr.is-ok td { background: color-mix(in srgb, var(--success-bg) 55%, transparent); }
+.dc-import-table tr.is-bad td { background: color-mix(in srgb, var(--danger-bg) 55%, transparent); }
+.dc-import-table tr.is-ok td:first-child { box-shadow: inset -3px 0 0 var(--success); }
+.dc-import-table tr.is-bad td:first-child { box-shadow: inset -3px 0 0 var(--danger); }
+.dc-import-table td .dc-badge + .dc-badge { margin-inline-start: 4px; }
+
+.dc-import-chips { display: flex; flex-wrap: wrap; gap: 4px; white-space: normal; min-width: 220px; }
+.dc-import-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; line-height: 1.7; }
+.dc-import-chip--error { background: var(--danger-bg); color: var(--danger); }
+.dc-import-chip--warn { background: var(--warn-bg); color: var(--warn); }
+.dc-import-none { color: var(--text-mute); }
+
+.dc-import-result {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--panel-alt); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+}
+.dc-import-result.is-ok { background: var(--success-bg); color: var(--success); }
+.dc-import-result .material-symbols-outlined { font-size: 28px; }
+.dc-import-result p { margin: 4px 0 0; font-size: 13px; color: var(--text-soft); }

@@ -1,0 +1,18 @@
+/* «جواب آزمایش» — the per-patient lab report of «پیگیری نتایج». Sheet
+   typography/letterhead come from the shared kit (common/PrintLetterhead.css);
+   this file holds the report table tweak and the screen's print deny-list. */
+
+.dc-lf-report-table .dc-lf-report-text { white-space: pre-wrap; min-width: 140px; }
+
+@media print {
+  /* On the report tab (.dc-lf-screen--report on the LabFollowupScreen root)
+     ONLY the lab report sheet prints. print.css already hides the app chrome,
+     the tabs and the .dc-filter-row patient picker; here the screen header,
+     the attention strip and the no-patient placeholder go too (the on-screen
+     preview panel is the kit's .dc-doc-panel, hidden by PrintLetterhead.css). */
+  .dc-lf-screen--report .dc-page-header,
+  .dc-lf-screen--report .dc-lf-alert,
+  .dc-lf-screen--report .dc-lf-report-empty {
+    display: none !important;
+  }
+}

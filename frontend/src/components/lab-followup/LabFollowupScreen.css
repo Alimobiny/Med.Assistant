@@ -1,0 +1,93 @@
+/* «پیگیری نتایج» — small helpers on top of the shared dc-* system. */
+
+.dc-lf-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--warn, #c2671f);
+  background: var(--warn-bg, #fdf0e6);
+  color: var(--warn, #c2671f);
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.dc-lf-row--abnormal td {
+  background: var(--danger-bg, #fdeceb);
+}
+
+.dc-lf-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-lf-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+}
+
+.dc-lf-task.overdue {
+  border-color: var(--danger, #cc3d34);
+}
+
+.dc-lf-task-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.dc-lf-task-main small {
+  color: var(--text-mute, #8a97a0);
+}
+
+.dc-lf-review-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dc-lf-updated {
+  color: var(--text-mute, #8a97a0);
+  font-size: 12px;
+}
+
+.dc-lf-review-value {
+  background: var(--bg, #f7fafb);
+  border: 1px solid var(--border-soft, #eef2f4);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+}
+
+/* Small muted explainer under the numeric result fields. */
+.dc-lf-hint {
+  background: var(--bg, #f7fafb);
+  border: 1px solid var(--border-soft, #eef2f4);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--text-soft, #5c6f78);
+  margin: 0 0 4px;
+}
+
+@media (max-width: 640px) {
+  .dc-lf-task {
+    flex-wrap: wrap;
+  }
+}
+
+/* Row highlighted via a notification deep-link (?focus=…). */
+.dc-lf-row--highlight {
+  outline: 2px solid var(--info, #0f8fae);
+  outline-offset: 1px;
+  border-radius: 10px;
+}

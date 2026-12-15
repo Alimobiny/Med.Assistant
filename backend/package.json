@@ -1,0 +1,24 @@
+{
+  "name": "dentclinic-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend API for MedAssistant — general-practice clinic management system",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/db/seed.js",
+    "sample": "node src/db/sampleData.js",
+    "test": "node scripts/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jalaali-js": "^1.2.7",
+    "multer": "^2.0.1"
+  }
+}

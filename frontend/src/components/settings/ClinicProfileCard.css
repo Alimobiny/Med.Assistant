@@ -1,0 +1,57 @@
+/* «پروفایل مطب» (M17) — the specialty card in Settings. Same head idiom as
+   the clinic-LAN / sms panels (title + badge on one row). */
+
+.dc-cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.dc-cp-head h3 { margin: 0; }
+
+.dc-cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+.dc-cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.dc-cp-field .dc-select { min-width: 240px; }
+
+/* What the chosen profile changes — neutral info tone, the only place the
+   admin reads the consequence before saving. */
+.dc-cp-effect {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-soft);
+  max-width: 62ch;
+}
+.dc-cp-effect .material-symbols-outlined { font-size: 18px; flex-shrink: 0; color: var(--primary); }
+
+.dc-cp-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-mute);
+  font-size: 12.5px;
+  margin: 0 0 10px;
+}
+.dc-cp-note .material-symbols-outlined { font-size: 17px; }

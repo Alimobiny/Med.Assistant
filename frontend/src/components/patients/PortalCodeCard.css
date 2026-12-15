@@ -1,0 +1,158 @@
+/* «دسترسی پرتال بیمار» — the access-code card in the patient record's info
+   tab. The one-time code is the secret of the moment: it gets a prominent
+   display + copy button and a warning, then it is gone for good. */
+
+.dc-ptcode {
+  margin-top: 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--panel-alt);
+}
+.dc-ptcode h4 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dc-ptcode h4 .material-symbols-outlined { color: var(--primary); font-size: 19px; }
+.dc-ptcode-body { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+.dc-ptcode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  font-size: 12.5px;
+  border-bottom: 1px dashed var(--border-soft);
+  padding-bottom: 8px;
+}
+.dc-ptcode-row span { color: var(--text-mute); }
+.dc-ptcode-row b { font-variant-numeric: tabular-nums; }
+
+.dc-ptcode-hint { margin: 0; font-size: 12px; color: var(--text-mute); line-height: 1.8; }
+.dc-ptcode-hint--warn { color: var(--warn); font-weight: 600; }
+
+.dc-ptcode-issue {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dc-ptcode-issue .dc-field { margin: 0; flex: 0 1 200px; }
+
+.dc-ptcode-issued {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--primary-softer);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 12px 14px;
+}
+.dc-ptcode-issued-warning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 9px;
+  padding: 8px 11px;
+  line-height: 1.7;
+}
+.dc-ptcode-issued-warning .material-symbols-outlined { font-size: 18px; flex-shrink: 0; }
+.dc-ptcode-issued-main { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.dc-ptcode-code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: 12px;
+  padding: 8px 22px;
+  font-variant-numeric: tabular-nums;
+}
+.dc-ptcode-issued-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.dc-ptcode-issued-meta bdi { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.dc-ptcode-revoke { align-self: flex-start; }
+
+.dc-ptcode-print-btn { align-self: center; }
+
+/* ---- «برگ دسترسی پرتال» — the printed access sheet (prints/PortalCodePrint).
+   Paper styles: explicit #000 on #fff, never theme variables (the print-kit
+   doctrine) — the sheet is toner-friendly in every theme. */
+.dc-ptportal-phone { font-weight: 700; }
+.dc-ptportal-code-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1.5pt solid #000;
+  border-radius: 6px;
+  padding: 14px 20px;
+  margin: 12px 0;
+  text-align: center;
+  color: #000;
+  background: #fff;
+}
+.dc-ptportal-code-label { font-size: 12px; font-weight: 800; color: #000; }
+.dc-ptportal-code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #000;
+  font-variant-numeric: tabular-nums;
+}
+.dc-ptportal-code-note { font-size: 10px; color: #333; }
+.dc-ptportal-qr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: #000;
+}
+.dc-ptportal-qr img { width: 200px; height: 200px; }
+.dc-ptportal-qr bdi { font-size: 13px; font-weight: 700; word-break: break-all; }
+
+@media print {
+  /* The sheet is portaled to <body> (the host card sits inside the patients
+     tab panel, which must never reach paper). With this scope class on
+     <body>, the patients screen's on-screen sections disappear and ONLY the
+     sheet prints — the PatientPrints.css deny-list pattern. */
+  body.dc-print-portal-code .dc-page-header,
+  body.dc-print-portal-code .dc-patient-list,
+  body.dc-print-portal-code .dc-patient-header,
+  body.dc-print-portal-code .dc-pt-doc-bar,
+  body.dc-print-portal-code .dc-tabs,
+  body.dc-print-portal-code .dc-tab-panel {
+    display: none !important;
+  }
+  body.dc-print-portal-code .dc-patients-layout { display: block !important; }
+  body.dc-print-portal-code .dc-patient-detail {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .dc-print-only .dc-ptportal-code { font-size: 24px; }
+}
+
+@media (max-width: 560px) {
+  .dc-ptcode-issue { flex-direction: column; align-items: stretch; }
+  .dc-ptcode-issue .dc-field { flex: 1 1 auto; }
+}

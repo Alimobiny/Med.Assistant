@@ -1,0 +1,199 @@
+name: Build & publish Docker image
+
+# Everything that compiles happens here, never on the clinic's server. A push to
+# main builds the image, publishes it, and the server only ever pulls:
+#
+#   dental_clinic update            (or: docker compose pull && docker compose up -d)
+#
+# ── Registries ──────────────────────────────────────────────────────────────
+# GHCR is the canonical publish target, but it is generally unreachable from
+# Iranian IPs — an ArvanCloud server cannot pull from it. So every build is also
+# mirrored to a second registry when these repository secrets are set:
+#
+#   MIRROR_REGISTRY   e.g. registry.arvancloud.ir      (host only, no scheme)
+#   MIRROR_IMAGE      e.g. my-namespace/dental_clinic  (path within that registry)
+#   MIRROR_USERNAME / MIRROR_PASSWORD
+#
+# Without them the mirror steps are skipped and only GHCR is published.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# A second push while the first is still building would race to move :latest.
+# Cancel the older run — only the newest commit is worth publishing.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MIRROR_REGISTRY: ${{ secrets.MIRROR_REGISTRY }}
+  MIRROR_IMAGE: ${{ secrets.MIRROR_IMAGE }}
+
+jobs:
+  # QA-001: tests gate the image build. Backend integration tests run against a
+  # throwaway SQLite DB (see backend/test/helpers.js); the frontend job runs
+  # the Vitest unit suite (Phase 2.1) and then the build as a JSX compile
+  # check; the desktop shell's pure modules (clinic-lan, key escrow) run under
+  # bare node:test — no Electron, no npm install needed.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Frontend FIRST: its build output (frontend/dist) is an input to the
+      # backend's static-serving tests (backend/test/static-headers.test.js).
+      # On a developer machine dist is already there from an earlier build, so
+      # the backend suite passes there — in CI it only exists once this step
+      # has run. With the backend first, those eight tests failed on every
+      # push and the image build never ran.
+      - name: Frontend tests & build check
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Backend tests
+        working-directory: backend
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+
+      - name: Desktop unit tests
+        # A directory argument trips module resolution on Windows; the explicit
+        # glob works everywhere (Node expands it itself, quoted for every shell).
+        run: node --test "desktop/*.test.cjs"
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # GHCR image names must be lowercase; this repo's name has capitals.
+      - name: Compute image names
+        id: img
+        run: echo "ghcr=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        # A pull_request build must compile and fail the PR if it breaks, but it
+        # publishes nothing — a fork PR would otherwise push to :latest.
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Log in to the mirror registry
+        # Both must be set: a registry with no image path yields "host/" below,
+        # which metadata-action rejects and would fail every build.
+        if: github.event_name != 'pull_request' && env.MIRROR_REGISTRY != '' && env.MIRROR_IMAGE != ''
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
+
+      # Tags:
+      #   latest        — what the server tracks by default
+      #   sha-<commit>  — an immutable handle for `dental_clinic pin`
+      #   v1.2.3 / 1.2  — only when a version tag is pushed
+      - name: Derive tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: |
+            ${{ steps.img.outputs.ghcr }}
+            ${{ (env.MIRROR_REGISTRY != '' && env.MIRROR_IMAGE != '') && format('{0}/{1}', env.MIRROR_REGISTRY, env.MIRROR_IMAGE) || '' }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=long,prefix=sha-
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          # The clinic runs on x86 ArvanCloud instances; building arm64 as well
+          # would roughly double every build for an image nothing pulls.
+          platforms: linux/amd64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # The digest is what a rollback pins to, so surface it where a human can
+      # find it later without digging through a registry UI.
+      - name: Summary
+        if: github.event_name != 'pull_request'
+        run: |
+          {
+            echo "### Image published"
+            echo
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+            echo "digest: \`${{ steps.build.outputs.digest }}\`"
+            echo
+            echo "Deploy on the server with:"
+            echo '```sh'
+            echo "dental_clinic update"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Optional push-button deploy. Skipped unless DEPLOY_HOST is set, so the
+  # default remains "GitHub builds, a human deploys".
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Serialize deploys so two quick pushes can't run two overlapping
+    # `dental_clinic update`s on the same server. Do NOT cancel in progress — a
+    # half-finished deploy is worse than a queued one.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+    steps:
+      - name: Deploy over SSH
+        if: env.DEPLOY_HOST != ''
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          # Pin the host key rather than StrictHostKeyChecking=no, which would
+          # hand the deploy key to anything answering on that address.
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy -p "${DEPLOY_PORT:-22}" \
+            "$DEPLOY_USER@$DEPLOY_HOST" 'sudo dental_clinic update'

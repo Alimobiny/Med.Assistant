@@ -1,0 +1,28 @@
+/* M16 — the patient-share popover (snapshot share via educationApi). */
+.dc-kn-share {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 260px;
+}
+
+.dc-kn-share__patient {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #ccd);
+  border-radius: 8px;
+  background: var(--card, #fff);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: start;
+}
+
+.dc-kn-share__patient:hover {
+  border-color: var(--primary, #0e9aae);
+}
+
+.dc-kn-share__patient small {
+  color: var(--text-muted, #667);
+}

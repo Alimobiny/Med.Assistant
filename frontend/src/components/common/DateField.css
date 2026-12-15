@@ -1,0 +1,11 @@
+.dc-datefield {
+  display: flex;
+  gap: 8px;
+}
+.dc-datefield .dc-select {
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* The year needs a touch more room than month/day. */
+.dc-datefield-year { flex: 1.2; }

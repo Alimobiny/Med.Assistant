@@ -1,0 +1,47 @@
+/* «برگه‌های چاپی پرونده» — the patient record's print bar and the scoped
+   print isolation of its three sheets (برگ ارجاع، گواهی، خلاصهٔ پرونده).
+   Sheet typography/letterhead come from the shared kit
+   (common/PrintLetterhead.css); only patient-screen specifics live here. */
+
+.dc-pt-doc-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.dc-pt-doc-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+.dc-pt-doc-bar-label .material-symbols-outlined { font-size: 18px; }
+
+.dc-pt-summary-visit .dc-doc-fields { margin-bottom: 6px; }
+
+@media print {
+  /* The bar is on-screen UI only. */
+  .dc-pt-doc-bar { display: none !important; }
+
+  /* With a sheet open (PatientPrints marks <body>), ONLY that sheet prints.
+     print.css already hides the app chrome, tabs and modals; here the
+     patients screen's header, the roster column, the record header and the
+     active tab's content go too (the on-screen panel is the kit's own
+     .dc-doc-panel, hidden by PrintLetterhead.css). */
+  body.dc-print-patient-doc .dc-page-header,
+  body.dc-print-patient-doc .dc-patient-list,
+  body.dc-print-patient-doc .dc-patient-header,
+  body.dc-print-patient-doc .dc-tab-panel {
+    display: none !important;
+  }
+  /* Collapse the roster/detail grid and the detail card's screen height so
+     the sheet takes the full page width and no blank page trails it. */
+  body.dc-print-patient-doc .dc-patients-layout { display: block !important; }
+  body.dc-print-patient-doc .dc-patient-detail {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+}

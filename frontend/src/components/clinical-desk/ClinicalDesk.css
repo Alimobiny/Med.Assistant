@@ -1,0 +1,170 @@
+/* «میز کار» — the personal clinical desk (tasks + text templates). dc-desk-* */
+
+/* ---- quick-add bar (tasks tab) ---- */
+.dc-desk-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px minmax(220px, 280px) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.dc-desk-add .dc-input,
+.dc-desk-add .dc-select { width: 100%; }
+@media (max-width: 760px) { .dc-desk-add { grid-template-columns: 1fr; } }
+
+/* ---- open / done filter pills ---- */
+.dc-desk-filters { display: flex; gap: 6px; margin-bottom: 12px; }
+.dc-desk-filter {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.dc-desk-filter.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+/* ---- task rows ---- */
+.dc-desk-tasks { display: flex; flex-direction: column; gap: 8px; }
+.dc-desk-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+.dc-desk-check {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  color: transparent;
+}
+.dc-desk-check:hover { border-color: var(--primary); }
+.dc-desk-check .material-symbols-outlined { font-size: 17px; }
+.dc-desk-task.done .dc-desk-check { background: var(--success); border-color: var(--success); color: #fff; }
+
+.dc-desk-task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dc-desk-task-title { font-size: 14px; font-weight: 700; overflow-wrap: break-word; }
+.dc-desk-task.done .dc-desk-task-title { color: var(--text-mute); text-decoration: line-through; }
+.dc-desk-task-notes { font-size: 12px; line-height: 1.8; color: var(--text-mute); white-space: pre-wrap; overflow-wrap: break-word; }
+.dc-desk-task.done .dc-desk-task-notes { text-decoration: line-through; }
+
+.dc-desk-task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.dc-desk-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.dc-desk-due .material-symbols-outlined { font-size: 14px; color: var(--text-mute); }
+.dc-desk-due.overdue,
+.dc-desk-due.overdue .material-symbols-outlined { color: var(--danger); font-weight: 700; }
+.dc-desk-doneat { font-size: 11px; color: var(--success); font-variant-numeric: tabular-nums; }
+.dc-desk-task-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+/* ---- template cards ---- */
+.dc-desk-tpls { display: flex; flex-direction: column; gap: 10px; }
+.dc-desk-tpl { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.dc-desk-tpl-head { display: flex; align-items: center; gap: 8px; }
+.dc-desk-tpl-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-desk-tpl-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.dc-desk-pin.on {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+}
+.dc-desk-tpl-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text-soft);
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dc-desk-tpl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-desk-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-softer);
+}
+.dc-desk-tpl-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-mute);
+  font-variant-numeric: tabular-nums;
+}
+.dc-desk-tpl-meta .material-symbols-outlined { font-size: 14px; }
+
+/* ---- versions modal ---- */
+.dc-desk-ver-list { display: flex; flex-direction: column; gap: 8px; }
+.dc-desk-ver-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--panel-alt);
+}
+.dc-desk-ver-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dc-desk-ver-row-main b { font-size: 12.5px; }
+.dc-desk-ver-row-main small {
+  font-size: 11.5px;
+  color: var(--text-mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-desk-ver-date { font-size: 11px; color: var(--text-mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.dc-desk-ver-view { display: flex; flex-direction: column; gap: 10px; }
+.dc-desk-ver-view-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dc-desk-ver-view-title { font-size: 15px; font-weight: 800; }
+.dc-desk-ver-view-body {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--border-soft);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  font-size: 13px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* small helper line inside the template form modal */
+.dc-desk-form-hint { margin: -8px 0 14px; font-size: 11.5px; color: var(--text-mute); }

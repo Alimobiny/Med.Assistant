@@ -1,0 +1,284 @@
+.dc-settings-grid {
+  display: grid;
+  /* min(): the bare 320px floor overflowed a 320px-wide iPhone SE. */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.dc-settings-card { padding: 20px 22px; }
+.dc-settings-card h3 { margin: 0 0 16px; font-size: 15px; }
+.dc-settings-hint { color: var(--text-mute); font-size: 12.5px; margin: -8px 0 16px; }
+
+/* A card that should span the full grid width (e.g. the backup panel). */
+.dc-settings-wide { grid-column: 1 / -1; }
+
+.dc-theme-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.dc-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-soft);
+  font-weight: 600;
+  font-size: 13px;
+}
+.dc-theme-option.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+.dc-theme-option .material-symbols-outlined { font-size: 19px; }
+
+.dc-pref-group { margin-bottom: 16px; }
+.dc-pref-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 9px; }
+.dc-pref-note { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; }
+.dc-pref-note .material-symbols-outlined { font-size: 16px; color: var(--primary); }
+
+/* ---- backup / restore panel ---- */
+.dc-backup-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--panel-alt);
+}
+.dc-backup-block-head { display: flex; align-items: flex-start; gap: 12px; }
+.dc-backup-block-head > .material-symbols-outlined {
+  font-size: 26px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 10px;
+  padding: 7px;
+  flex-shrink: 0;
+}
+.dc-backup-block-head strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 3px; }
+.dc-backup-block-head span { font-size: 12.5px; color: var(--text-mute); line-height: 1.7; }
+
+.dc-backup-preview {
+  width: 100%;
+  border: 1px solid var(--primary-softer);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--panel);
+}
+.dc-backup-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+.dc-backup-preview-title .material-symbols-outlined { font-size: 19px; }
+.dc-backup-preview-date { font-size: 12.5px; color: var(--text-soft); margin-bottom: 12px; }
+
+.dc-backup-preview-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.dc-backup-preview-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  background: var(--panel-alt);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+.dc-backup-preview-list li .material-symbols-outlined { font-size: 17px; color: var(--text-mute); flex-shrink: 0; }
+.dc-backup-preview-list li span { flex: 1; min-width: 0; }
+.dc-backup-preview-list li b { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.dc-backup-warning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 9px;
+  padding: 9px 11px;
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+.dc-backup-warning .material-symbols-outlined { font-size: 18px; flex-shrink: 0; }
+.dc-backup-preview-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---- excel report panel ---- */
+.dc-report-selectall {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.dc-report-selectall .material-symbols-outlined { font-size: 18px; }
+
+.dc-report-sections {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.dc-report-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.dc-report-section:hover { border-color: var(--primary-softer); }
+.dc-report-section.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+/* The native input stays for keyboard/a11y; the Icon draws the visible box. */
+.dc-report-section input { position: absolute; opacity: 0; width: 0; height: 0; }
+.dc-report-section input:focus-visible ~ .dc-report-check { outline: 2px solid var(--ring); border-radius: 4px; }
+.dc-report-section .dc-report-check { font-size: 19px; color: var(--primary); flex-shrink: 0; }
+.dc-report-section:not(.active) .dc-report-check { color: var(--text-mute); }
+.dc-report-section .dc-report-section-icon { font-size: 17px; color: var(--text-mute); flex-shrink: 0; }
+.dc-report-section.active .dc-report-section-icon { color: var(--primary); }
+.dc-report-section span { flex: 1; min-width: 0; }
+
+.dc-report-range {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.dc-report-range-field .dc-pref-label { margin-bottom: 6px; }
+.dc-report-clear { align-self: flex-start; }
+
+.dc-report-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.dc-report-count { font-size: 12.5px; color: var(--text-mute); }
+
+/* ---- sms panel (dormant seam: title + status badge on one row) ---- */
+.dc-sms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.dc-sms-head h3 { margin: 0; }
+.dc-sms-note { color: var(--text-mute); font-size: 12.5px; margin: 0; }
+
+/* ---- clinic-LAN panel («حالت مطب», M11 WS2) ---- */
+.dc-lan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.dc-lan-head h3 { margin: 0; }
+
+/* The permanent security warning — danger tone, never collapsible. */
+.dc-lan-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+}
+.dc-lan-warning .material-symbols-outlined { font-size: 19px; flex-shrink: 0; }
+
+.dc-lan-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-mute);
+  font-size: 12.5px;
+  margin: 0 0 10px;
+}
+.dc-lan-note .material-symbols-outlined { font-size: 17px; }
+.dc-lan-note--restart { color: var(--warn); font-weight: 700; background: var(--warn-bg); border-radius: 9px; padding: 8px 11px; }
+
+.dc-lan-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 4px 0 0;
+}
+.dc-lan-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-soft);
+  cursor: pointer;
+  user-select: none;
+  padding-bottom: 9px;
+}
+.dc-lan-toggle input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+.dc-lan-port {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.dc-lan-port .dc-input { width: 130px; }
+
+.dc-lan-urls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-soft);
+}
+.dc-lan-url {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text);
+}
+.dc-lan-url bdi { font-weight: 700; font-variant-numeric: tabular-nums; word-break: break-all; }
+.dc-lan-qr {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 4px;
+}
+.dc-lan-qr-caption { margin: 0; font-size: 12px; color: var(--text-mute); }

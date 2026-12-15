@@ -1,0 +1,43 @@
+/* min(340px, 100%): auto-fit does NOT rescue a hard 340px track floor — on a
+   360px phone (328px of usable width) the grid forced 340px and scrolled the
+   whole page sideways. The min() lets the track collapse to the container width
+   instead. */
+.dc-reports-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; }
+.dc-report-card { padding: 18px 20px; }
+.dc-report-card h3 { margin: 0 0 18px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+
+.dc-dp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.dc-dp-head h3 { margin: 0; }
+
+/* ---- custom RTL bar list (top services) ---- */
+.dc-barlist { display: flex; flex-direction: column; gap: 14px; padding-top: 2px; }
+.dc-barlist-row { display: flex; flex-direction: column; gap: 6px; }
+.dc-barlist-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.dc-barlist-name {
+  font-size: 12.5px; font-weight: 600; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.dc-barlist-val { font-size: 12.5px; font-weight: 700; color: var(--text-soft); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.dc-barlist-track { height: 10px; border-radius: 999px; background: var(--border-soft); overflow: hidden; }
+.dc-barlist-fill { height: 100%; border-radius: 999px; min-width: 10px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ---- donut with center total + custom legend ---- */
+.dc-donut { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.dc-donut-chart { position: relative; flex: 1 1 200px; min-width: 180px; }
+.dc-donut-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; pointer-events: none;
+}
+.dc-donut-center strong { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1; }
+.dc-donut-center span { font-size: 11px; color: var(--text-mute); margin-top: 3px; }
+.dc-donut-legend { list-style: none; margin: 0; padding: 0; flex: 1 1 150px; display: flex; flex-direction: column; gap: 9px; }
+.dc-donut-legend li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.dc-donut-dot { width: 11px; height: 11px; border-radius: 4px; flex: 0 0 auto; }
+.dc-donut-legend-label { color: var(--text-soft); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-donut-legend-val { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; display: inline-flex; align-items: baseline; gap: 5px; }
+.dc-donut-legend-val em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--text-mute); }
+
+@media (max-width: 560px) {
+  .dc-donut { flex-direction: column; }
+  .dc-donut-legend { width: 100%; }
+}

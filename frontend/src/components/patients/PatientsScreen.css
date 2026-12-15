@@ -1,0 +1,208 @@
+.dc-patients-layout {
+  display: grid;
+  /* minmax(0, 1fr), not 1fr: a grid track's default minimum is its content's
+     min-width, so the wide treatment table (inside .dc-table-scroll) forced the
+     detail column past the viewport and scrolled the whole page sideways on
+     desktop. minmax(0,…) lets the column shrink so the table scrolls inside its
+     own container instead. */
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.dc-patient-detail { min-width: 0; }
+
+.dc-patient-list { padding: 14px; height: calc(100vh - 170px); display: flex; flex-direction: column; }
+.dc-patient-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 4px 10px; margin-bottom: 10px; }
+.dc-patient-search input { border: 0; padding: 6px 0; }
+.dc-patient-search input:focus { outline: none; }
+
+.dc-patient-rows { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.dc-patient-row { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 11px; border: 1px solid transparent; }
+.dc-patient-row:hover { background: var(--panel-alt); }
+.dc-patient-row.active { background: var(--primary-soft); border-color: var(--primary-softer); }
+.dc-patient-row-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.dc-patient-row-info strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-patient-row-info span { font-size: 11.5px; color: var(--text-mute); }
+.dc-patient-debt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); flex-shrink: 0; }
+
+.dc-patient-detail { padding: 20px 24px; min-height: calc(100vh - 170px); }
+.dc-empty-panel { display: flex; align-items: center; justify-content: center; color: var(--text-mute); }
+
+.dc-patient-header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border-soft); }
+.dc-patient-header-info h2 { margin: 0; font-size: 17px; }
+.dc-patient-header-info span { font-size: 12.5px; color: var(--text-mute); }
+.dc-patient-header-balance { margin-inline-start: auto; text-align: left; display: flex; flex-direction: column; }
+.dc-patient-header-balance span { font-size: 11.5px; color: var(--text-mute); }
+.dc-patient-header-balance strong { font-size: 15px; }
+.dc-patient-header-balance strong.due { color: var(--danger); }
+
+.dc-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-soft); margin-bottom: 18px; flex-wrap: wrap; }
+.dc-tab { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; background: transparent; border-bottom: 2.5px solid transparent; color: var(--text-mute); font-weight: 500; font-size: 13px; margin-bottom: -1px; }
+.dc-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); font-weight: 700; }
+.dc-tab .material-symbols-outlined { font-size: 18px; }
+
+.dc-info-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0; }
+.dc-info-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-soft); padding-bottom: 8px; }
+.dc-info-row dt { color: var(--text-mute); font-size: 12.5px; }
+.dc-info-row dd { margin: 0; font-weight: 600; font-size: 13px; }
+.dc-info-note { margin-top: 18px; background: var(--warn-bg); color: var(--warn); padding: 12px 14px; border-radius: 10px; font-size: 13px; }
+
+.dc-insurance-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--primary-soft);
+  border-radius: 12px;
+}
+.dc-insurance-summary > div { display: flex; flex-direction: column; gap: 3px; }
+.dc-insurance-summary span { font-size: 11.5px; color: var(--text-soft); }
+.dc-insurance-summary strong { font-size: 13.5px; color: var(--text); }
+
+.dc-medical-tab { display: flex; flex-direction: column; gap: 22px; }
+.dc-medical-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.dc-medical-section-head h4 { margin: 0; font-size: 13.5px; }
+.dc-chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dc-chip { display: flex; align-items: center; gap: 6px; background: var(--danger-bg); color: var(--danger); padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.dc-chip button { border: 0; background: transparent; color: inherit; display: flex; }
+
+.dc-material-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+.dc-material-row span:first-child { flex: 1; font-weight: 600; }
+.dc-material-row span:nth-child(2) { color: var(--text-mute); }
+.dc-material-row button { border: 0; background: transparent; color: var(--danger); display: flex; }
+
+.dc-material-picker { margin: 6px 0 16px; padding: 12px 14px; background: var(--panel-alt); border: 1px dashed var(--border); border-radius: 10px; }
+.dc-material-picker-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--text-soft); margin-bottom: 10px; }
+.dc-material-picker-row { display: grid; grid-template-columns: 2fr 80px 100px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.dc-material-picker-cost { font-size: 12px; color: var(--text-mute); text-align: left; }
+@media (max-width: 560px) {
+  .dc-material-picker-row { grid-template-columns: 1fr; }
+}
+.dc-history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dc-history-list li { display: flex; justify-content: space-between; font-size: 13px; padding-bottom: 8px; border-bottom: 1px dashed var(--border-soft); }
+.dc-history-date { color: var(--text-mute); font-size: 12px; }
+
+.dc-tooth-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.dc-tooth-tool { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); font-size: 12.5px; font-weight: 500; color: var(--text-soft); }
+.dc-tooth-tool.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+.dc-tooth-dot { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid; }
+
+/* Anatomical odontogram: two jaws, each split at the midline into its two FDI
+   quadrants, so the four quadrants read as distinct groups and any tooth is easy
+   to find. The arch is a fixed ~16-tooth width; it scrolls inside its own
+   container on a narrow phone rather than dragging the whole page sideways. */
+.dc-odontogram { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dc-jaw-label { font-size: 12px; font-weight: 700; color: var(--text-mute); letter-spacing: .02em; }
+/* direction: ltr — read/scroll the arch left-to-right like a printed chart, and
+   (when it must scroll on a narrow pane) start from the left group rather than
+   the RTL default of starting at the right and hiding the left teeth. */
+.dc-arch-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 2px; direction: ltr; }
+.dc-arch {
+  direction: ltr;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  background: var(--panel-alt);
+}
+.dc-jaw { display: flex; align-items: center; justify-content: center; }
+.dc-quadrant { display: flex; gap: 5px; }
+/* dashed vertical midline separating a jaw's two quadrants */
+.dc-arch-mid { align-self: stretch; margin: 2px 11px; border-inline-start: 1.5px dashed var(--border); }
+/* solid occlusal line between the two jaws */
+.dc-arch-line { border-top: 1px solid var(--border); margin: 2px 0; }
+.dc-tooth {
+  width: 35px; height: 44px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .1s, box-shadow .1s; flex-shrink: 0;
+}
+.dc-tooth:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.dc-treatment-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+
+.dc-file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.dc-file-card { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 14px; }
+.dc-file-card .material-symbols-outlined { color: var(--primary); }
+.dc-file-card-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.dc-file-card-info strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-file-card-info span { font-size: 11.5px; color: var(--text-mute); }
+
+/* attending doctors section (patient info tab) */
+.dc-patient-doctors { margin-top: 18px; }
+.dc-patient-doctors h4 { margin: 0 0 10px; font-size: 13.5px; display: flex; align-items: center; gap: 7px; }
+.dc-patient-doctors h4 .material-symbols-outlined { color: var(--primary); font-size: 19px; }
+.dc-patient-doctors-list { display: flex; flex-direction: column; gap: 8px; }
+.dc-patient-doctor {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 12px;
+  background: var(--panel-alt); border: 1px solid var(--border-soft);
+}
+.dc-patient-doctor-id { display: flex; flex-direction: column; min-width: 0; }
+.dc-patient-doctor-id strong { font-size: 13px; }
+.dc-patient-doctor-id span { font-size: 11.5px; color: var(--text-mute); }
+.dc-patient-doctor-counts { display: flex; gap: 6px; flex-shrink: 0; }
+.dc-patient-doctor-counts em {
+  font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--primary-dark);
+  background: var(--primary-soft); border-radius: 7px; padding: 2px 9px; white-space: nowrap;
+}
+
+/* image/file thumbnail inside a file card */
+.dc-file-thumb {
+  width: 54px; height: 54px; flex: 0 0 54px;
+  border-radius: 10px; border: 1px solid var(--border-soft);
+  background: var(--primary-soft, #eef7f8);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 0;
+}
+.dc-file-thumb.clickable { cursor: pointer; transition: box-shadow .14s, transform .14s; }
+.dc-file-thumb.clickable:hover { box-shadow: 0 0 0 3px var(--ring, rgba(14,154,174,.25)); transform: translateY(-1px); }
+.dc-file-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.dc-file-thumb .material-symbols-outlined { color: var(--primary); font-size: 26px; }
+
+/* upload drop zone in the file modal */
+.dc-file-drop {
+  border: 2px dashed var(--border); border-radius: 14px;
+  padding: 18px; margin-bottom: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 150px; text-align: center; transition: border-color .14s, background .14s;
+}
+.dc-file-drop:hover { border-color: var(--primary); background: var(--primary-soft, #eef7f8); }
+.dc-file-drop.has-file { border-style: solid; }
+.dc-file-drop-preview { max-width: 100%; max-height: 240px; border-radius: 10px; }
+.dc-file-drop-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-mute); }
+.dc-file-drop-empty .material-symbols-outlined { font-size: 40px; color: var(--primary); }
+.dc-file-drop-empty small { font-size: 11px; }
+.dc-file-drop-doc { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-soft); }
+.dc-file-drop-doc .material-symbols-outlined { font-size: 40px; color: var(--primary); }
+
+/* full-size image viewer */
+.dc-file-viewer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.dc-file-viewer img { max-width: 100%; max-height: 68vh; border-radius: 10px; }
+
+@media (max-width: 880px) {
+  .dc-patients-layout { grid-template-columns: 1fr; }
+  .dc-patient-list { height: auto; max-height: 340px; }
+  .dc-patient-detail { min-height: 0; }
+}
+
+@media (max-width: 560px) {
+  .dc-info-rows { grid-template-columns: 1fr; }
+  .dc-patient-header { flex-wrap: wrap; }
+  .dc-patient-header-balance { margin-inline-start: 0; text-align: right; }
+  .dc-tooth { width: 32px; height: 40px; font-size: 11px; }
+  .dc-quadrant { gap: 4px; }
+  .dc-arch { padding: 12px; gap: 8px; }
+  .dc-arch-mid { margin: 2px 9px; }
+}

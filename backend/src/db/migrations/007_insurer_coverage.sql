@@ -1,0 +1,1 @@
+ALTER TABLE insurers ADD COLUMN coverage_percent INTEGER NOT NULL DEFAULT 70;

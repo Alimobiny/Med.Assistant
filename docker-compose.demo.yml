@@ -1,0 +1,33 @@
+# DentClinic — DEMO / TESTING instance, pre-filled with fake patients.
+#
+#   docker compose -f docker-compose.demo.yml up -d --build
+#   → open http://localhost:4000   (the random one-time admin password is
+#     printed to the container logs: docker compose -f docker-compose.demo.yml logs)
+#
+#   docker compose -f docker-compose.demo.yml down -v    stop AND wipe the demo data
+#
+# Everything here is generated sample data (fake patients, X-rays, payments) so
+# every section of the app is testable. It uses its own volume and its own
+# container name, so it can never touch a real instance started from
+# docker-compose.yml.
+
+services:
+  dentclinic-demo:
+    build: .
+    image: dentclinic:latest
+    container_name: dentclinic-demo
+    restart: unless-stopped
+    init: true
+    ports:
+      - "4000:4000"
+    environment:
+      # The whole point of this file: fill the app with fake but realistic data.
+      SEED_SAMPLE: "1"
+      # برای هر استقرار روی شبکه/TLS (پشت reverse proxy) حتماً "1" بگذارید.
+      COOKIE_SECURE: "0"
+    volumes:
+      # Separate volume from production so a demo reset can never touch real data.
+      - dentclinic-demo-data:/app/backend/data
+
+volumes:
+  dentclinic-demo-data:

@@ -1,0 +1,68 @@
+/* «ارجاع‌ها» (M16) — the patient-file referrals tab. dc-* tokens only. */
+
+.dc-referrals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-referrals__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.dc-referrals__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dc-ref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border, #ccd);
+  background: var(--card, #fff);
+  color: var(--text, #223);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dc-ref-chip--active {
+  background: var(--primary, #0e9aae);
+  border-color: var(--primary, #0e9aae);
+  color: #fff;
+}
+
+.dc-referrals__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dc-referrals__row label {
+  color: var(--text-muted, #667);
+  font-size: 0.85rem;
+}
+
+.dc-referrals__note {
+  color: var(--text-muted, #667);
+  display: block;
+}
+
+.dc-referrals__settle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dc-referrals__settle .dc-input {
+  max-width: 220px;
+}

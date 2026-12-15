@@ -1,0 +1,74 @@
+/* «شرح‌حال‌ساز» modal — dedicated skin (M7.1 owner report: the modal felt
+   like a harsh bright page). Everything goes through theme variables so both
+   dark and light render calm: soft panels for the source area, labeled
+   section cards for the SOAP draft (instead of six raw stacked inputs), and
+   the warn/danger accents reuse the app-wide tokens. No hex colors. */
+
+/* --- phase 1: the source document area --- */
+.dc-hp-source textarea {
+  background: var(--panel-alt);
+  min-height: 180px;
+  line-height: 1.9;
+}
+.dc-hp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* --- phase 2: the SOAP draft as labeled section cards --- */
+.dc-hp-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dc-hp-section {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--panel-alt);
+  padding: 8px 10px 10px;
+}
+.dc-hp-section-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.dc-hp-section-head .material-symbols-outlined { font-size: 16px; color: var(--primary); }
+.dc-hp-section textarea {
+  background: var(--panel);
+  min-height: 56px;
+  line-height: 1.8;
+}
+
+/* model flags — themed warn block (was inline #f0ad4e) */
+.dc-hp-flags {
+  border: 1px solid var(--warn);
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  padding: 10px 12px;
+}
+.dc-hp-flags ul { margin: 6px 0 0; padding-inline-start: 18px; }
+
+/* «other extracted sections» review accordion */
+.dc-hp-extra {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--panel-alt);
+  padding: 8px 10px;
+}
+.dc-hp-extra-group { margin-bottom: 8px; font-size: 13px; }
+.dc-hp-extra-group:last-child { margin-bottom: 0; }
+.dc-hp-extra-group ul { margin: 4px 0 0; padding-inline-start: 18px; }
+.dc-hp-gaps {
+  border: 1px dashed var(--warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.dc-hp-gaps ul { margin: 6px 0 0; padding-inline-start: 18px; }

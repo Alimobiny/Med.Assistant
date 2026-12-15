@@ -1,0 +1,599 @@
+/* ============================================================================
+   دستیار پزشکی — Design system
+   Theme: "Fresh Clinical Teal-Mint" — a clean, modern clinical identity built on
+   a teal→mint signature gradient, cool neutrals, soft layered shadows and
+   generous radii. All screens are token-driven, so changing values here
+   restyles the whole app.
+   ========================================================================== */
+:root {
+  --bg: #eef5f6;
+  --panel: #ffffff;
+  --panel-alt: #f4fafa;
+  --panel-glass: rgba(255, 255, 255, 0.68);
+  --border: #dfeaec;
+  --border-soft: #eaf3f4;
+  --text: #12272c;
+  --text-soft: #51666d;
+  --text-mute: #8697a0;
+  --primary: #0e9aae;
+  --primary-dark: #0a7d8f;
+  --primary-soft: #e1f4f6;
+  --primary-softer: #c4e9ee;
+  --accent: #1fc9ac;
+  --accent-soft: #dbf6f0;
+  --grad-primary: linear-gradient(135deg, #13a6b6 0%, #1fc9ac 100%);
+  --grad-sidebar: linear-gradient(185deg, #0d3742 0%, #082830 100%);
+  --grad-brand: linear-gradient(120deg, #2fe0c0, #2bb6cf);
+  --sidebar-bg: #0c3440;
+  --sidebar-bg-alt: #082830;
+  --sidebar-text: #a4c6cd;
+  --success: #219468;
+  --success-bg: #e5f6ee;
+  --danger: #d6473e;
+  --danger-bg: #fbeae9;
+  --warn: #c2711f;
+  --warn-bg: #fdf1e6;
+  --purple: #7a5cd0;
+  --purple-bg: #f0ecfb;
+  --info: #2f6cc4;
+  --info-bg: #e7f1fb;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(11, 58, 68, 0.05), 0 10px 30px rgba(11, 58, 68, 0.06);
+  --shadow-lg: 0 16px 44px rgba(11, 58, 68, 0.14);
+  --ring: 0 0 0 3px rgba(14, 154, 174, 0.16);
+  --overlay: rgba(9, 28, 34, 0.5);
+  /* Set --bg-photo: url('/bg-photo.jpg') once a real clinic photo is available;
+     the blurred/matte treatment in .dc-bg-layer already handles it. */
+  --bg-photo: none;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --bg: #0b1417;
+  --panel: #142125;
+  --panel-alt: #1a2a2e;
+  --panel-glass: rgba(20, 33, 37, 0.66);
+  --border: #29383d;
+  --border-soft: #212f33;
+  --text: #e6eff0;
+  --text-soft: #a9bcc0;
+  --text-mute: #7b8f93;
+  --primary: #29c0d2;
+  --primary-dark: #52d6e6;
+  --primary-soft: #14343d;
+  --primary-softer: #1b4650;
+  --accent: #34e0bd;
+  --accent-soft: #113630;
+  --grad-primary: linear-gradient(135deg, #189fb3 0%, #2bd3b4 100%);
+  --grad-sidebar: linear-gradient(185deg, #0a1e24 0%, #061318 100%);
+  --grad-brand: linear-gradient(120deg, #3fe6c6, #33c2dc);
+  --sidebar-bg: #081a20;
+  --sidebar-bg-alt: #061217;
+  --sidebar-text: #8fb0b9;
+  --success: #3fbb7d;
+  --success-bg: #12301f;
+  --danger: #e2685e;
+  --danger-bg: #3a1c1a;
+  --warn: #dd9a4c;
+  --warn-bg: #3a2a12;
+  --purple: #a58ee6;
+  --purple-bg: #271f3e;
+  --info: #5b9be6;
+  --info-bg: #16283c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --ring: 0 0 0 3px rgba(41, 192, 210, 0.22);
+  --overlay: rgba(0, 0, 0, 0.62);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+html { -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  transition: background-color .15s ease, color .15s ease;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Safety net: one overflowing child must never make the whole page scroll
+     sideways. Individual wide things (tables, odontogram) scroll inside their
+     own container instead. */
+  overflow-x: hidden;
+}
+
+/* Airy "clinical mint" backdrop — soft teal/mint blobs on a cool wash. Swap in
+   a clinic photo via --bg-photo and it shows blurred + tinted behind panels. */
+.dc-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    var(--bg-photo),
+    radial-gradient(48% 42% at 8% -6%, var(--primary-softer), transparent 70%),
+    radial-gradient(42% 40% at 100% 4%, var(--accent-soft), transparent 72%),
+    radial-gradient(55% 45% at 50% 118%, var(--primary-soft), transparent 70%);
+  background-size: cover, auto, auto, auto;
+  background-position: center;
+  filter: blur(44px) saturate(120%);
+  transform: scale(1.08);
+  opacity: .95;
+}
+html[data-theme='dark'] .dc-bg-layer { opacity: .5; }
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+button { cursor: pointer; }
+
+a { color: inherit; text-decoration: none; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--primary) 26%, transparent); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--primary) 42%, transparent); background-clip: padding-box; }
+
+.dc-card {
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+}
+
+.dc-card--glass {
+  background: var(--panel-glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-color: color-mix(in srgb, var(--panel) 60%, transparent);
+}
+
+.dc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: background .14s, border-color .14s, transform .14s, box-shadow .14s, filter .14s;
+  white-space: nowrap;
+}
+.dc-btn:hover { background: var(--panel-alt); border-color: var(--border); }
+.dc-btn:active { transform: translateY(1px); }
+.dc-btn--primary {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 34%, transparent);
+}
+.dc-btn--primary:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 40%, transparent); }
+.dc-btn--danger { background: var(--panel); border-color: var(--danger-bg); color: var(--danger); }
+.dc-btn--danger:hover { background: var(--danger-bg); }
+.dc-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; filter: none; }
+
+.dc-input, .dc-select, .dc-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--text);
+  outline: none;
+  transition: border-color .14s, box-shadow .14s;
+}
+.dc-input:focus, .dc-select:focus, .dc-textarea:focus { border-color: var(--primary); box-shadow: var(--ring); }
+.dc-textarea { resize: vertical; min-height: 72px; }
+
+/* iOS Safari force-zooms the viewport whenever a focused field's text is under
+   16px, and never zooms back out — which made every form in the app unusable on
+   an iPhone. Bump to 16px on touch-sized screens only, so the desktop density
+   is unchanged. */
+@media (max-width: 880px) {
+  .dc-input, .dc-select, .dc-textarea { font-size: 16px; }
+}
+
+/* Native time input: keep HH:MM left-to-right and the clock icon at the start. */
+.dc-input--time { direction: ltr; text-align: start; }
+.dc-input--time::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; cursor: pointer; }
+html[data-theme='dark'] input[type='time']::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.75); }
+
+.dc-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.dc-field label { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
+.dc-field .dc-error { color: var(--danger); font-size: 12px; }
+
+.dc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Theme-aware status tones — backgrounds/foregrounds come from tokens that have
+   both light and dark values, so status pills adapt automatically. */
+.dc-badge--success { background: var(--success-bg); color: var(--success); }
+.dc-badge--danger  { background: var(--danger-bg);  color: var(--danger); }
+.dc-badge--warn    { background: var(--warn-bg);    color: var(--warn); }
+.dc-badge--purple  { background: var(--purple-bg);  color: var(--purple); }
+.dc-badge--info    { background: var(--info-bg);    color: var(--info); }
+.dc-badge--muted   { background: var(--border-soft); color: var(--text-mute); }
+
+.dc-loading-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-mute);
+}
+
+.dc-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10262b;
+  color: #fff;
+  padding: 13px 24px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 12px 34px rgba(0,0,0,.28);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.08);
+}
+.dc-toast--error { background: var(--danger); }
+
+.dc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dc-table th { text-align: right; color: var(--text-mute); font-weight: 700; font-size: 11.5px; letter-spacing: .01em; padding: 12px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; background: var(--panel-alt); }
+.dc-table th:first-child { border-start-start-radius: 10px; }
+.dc-table th:last-child { border-start-end-radius: 10px; }
+.dc-table td { padding: 12px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+/* Dense variant for column-heavy tables (e.g. the treatment plan): tighter
+   cells so every column — including the trailing actions — stays inside the
+   card instead of hiding behind a horizontal scroll. */
+.dc-table--dense th { padding: 10px 6px; }
+.dc-table--dense td { padding: 9px 6px; }
+.dc-table--dense .dc-doctor-select { min-width: 90px; max-width: 112px; }
+.dc-table--dense .dc-cell-clip { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+.dc-table tbody tr { transition: background .12s; }
+.dc-table tbody tr:hover { background: var(--primary-soft); }
+.dc-table tbody tr:last-child td { border-bottom: 0; }
+/* overscroll-behavior-x: without it, swiping a table past its end on iOS
+   triggers the browser's back-navigation gesture and drops the user out of the
+   page they were reading. */
+.dc-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+/* Responsive data tables.
+   Below the phone breakpoint a wide table (the treatment plan has 11 columns)
+   is unusable even inside a horizontal scroller — you cannot read a row without
+   swiping back and forth. A table marked .dc-table--cards collapses into one
+   stacked card per row on narrow screens: the header row is hidden and every
+   cell shows its column name from its own data-label. Add the class to the
+   <table> and a data-label to each <td>; leave data-label="" on action cells. */
+@media (max-width: 720px) {
+  .dc-table--cards,
+  .dc-table--cards tbody,
+  .dc-table--cards tr { display: block; width: 100%; }
+  .dc-table--cards thead { display: none; }
+
+  .dc-table--cards tr {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    padding: 4px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .dc-table--cards tbody tr:hover { background: var(--panel); }
+
+  .dc-table--cards td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--border-soft);
+    border-top: 0;
+    white-space: normal;   /* let long values wrap instead of forcing the card wide */
+    text-align: end;
+    min-height: 42px;
+  }
+  .dc-table--cards td:last-child { border-bottom: 0; }
+  .dc-table--cards td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-mute);
+    text-align: start;
+  }
+  /* Action cells carry no label: drop the empty ::before and let the buttons
+     sit together at the end of their own row. */
+  .dc-table--cards td[data-label=""] { justify-content: flex-end; }
+  .dc-table--cards td[data-label=""]::before { display: none; }
+  /* A control inside a cell must not stretch to fill the flex row. */
+  .dc-table--cards td .dc-select { width: auto; max-width: 62%; }
+}
+
+.dc-btn-icon {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  display: flex;
+  padding: 7px;
+  color: var(--text-soft);
+  transition: background .14s, color .14s, border-color .14s;
+}
+.dc-btn-icon:hover { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-softer); }
+.dc-btn-icon--sm { padding: 3px; border-radius: 8px; }
+.dc-btn-icon--sm .material-symbols-outlined { font-size: 17px; }
+
+/* Touch targets. On a phone these icon buttons were 20–34px, well under the 44px
+   guideline — the row actions in every table were genuinely hard to hit. Grow
+   the hit area on touch screens without changing the desktop look: the visual
+   box stays, only the tappable region expands. */
+@media (max-width: 880px) {
+  .dc-btn-icon, .dc-btn-icon--sm, .dc-role-head-btn, .dc-modal-close {
+    position: relative;
+  }
+  .dc-btn-icon::after, .dc-btn-icon--sm::after, .dc-role-head-btn::after, .dc-modal-close::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(50%, -50%);
+    min-width: 44px;
+    min-height: 44px;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* One-time (temporary) password chip — visible until the user changes it. */
+.dc-temp-pass { display: inline-flex; align-items: center; gap: 4px; }
+.dc-temp-pass__val {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-radius: 7px;
+  padding: 2px 8px;
+  min-width: 74px;
+  text-align: center;
+}
+.dc-temp-pass--changed { color: var(--text-mute); font-size: 12px; }
+.dc-staff-temp-pass { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-mute); }
+
+/* Palmer-notation tooth: position number with an L-bracket on the quadrant sides */
+.dc-palmer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15em;
+  padding: 1px 3px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.dc-palmer--bottom-r { border-bottom: 2px solid currentColor; border-right: 2px solid currentColor; }
+.dc-palmer--bottom-l { border-bottom: 2px solid currentColor; border-left: 2px solid currentColor; }
+.dc-palmer--top-r { border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.dc-palmer--top-l { border-top: 2px solid currentColor; border-left: 2px solid currentColor; }
+/* a little larger + clearer inside the odontogram tooth cells */
+.dc-tooth .dc-palmer { font-size: 15px; padding: 2px 5px; min-width: 1.4em; }
+
+.dc-tooth-input { display: flex; align-items: center; gap: 10px; }
+.dc-tooth-input .dc-input { flex: 1; }
+.dc-tooth-palmer-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-mute); white-space: nowrap; }
+.dc-tooth-palmer-hint .dc-palmer { color: var(--primary); font-size: 15px; }
+
+.dc-ceiling-tag {
+  display: inline-block;
+  margin-inline-start: 7px;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: 6px;
+  padding: 1px 7px;
+  vertical-align: middle;
+}
+
+.dc-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-soft); cursor: pointer; padding: 9px 0; }
+.dc-check input { width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
+
+/* ---- per-position access editor (checkbox on/off per section) ---- */
+.dc-roleaccess-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.dc-roleaccess-select { display: flex; flex-direction: column; gap: 6px; }
+.dc-roleaccess-select > span { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
+.dc-roleaccess-select .dc-select { min-width: 240px; }
+.dc-roleaccess-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dc-roleaccess-summary { font-size: 12.5px; color: var(--text-mute); margin-bottom: 14px; }
+.dc-roleaccess-dirty { font-style: normal; color: var(--warn); font-weight: 700; }
+
+.dc-roleaccess-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.dc-roleaccess-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--panel);
+  transition: background .14s, border-color .14s;
+}
+.dc-roleaccess-item:hover { border-color: var(--primary-softer); }
+.dc-roleaccess-item.on { background: var(--primary-soft); border-color: var(--primary-softer); }
+.dc-roleaccess-item.locked { cursor: default; opacity: .8; }
+.dc-roleaccess-item-label { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: var(--text); min-width: 0; }
+.dc-roleaccess-item-label .material-symbols-outlined { font-size: 19px; color: var(--text-mute); }
+.dc-roleaccess-item.on .dc-roleaccess-item-label .material-symbols-outlined { color: var(--primary); }
+.dc-roleaccess-item input { width: 19px; height: 19px; accent-color: var(--primary); flex-shrink: 0; cursor: inherit; }
+
+/* "دسترسی‌ها" landing page: centered hero card whose button opens the editor modal */
+.dc-access-hero { padding: 34px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.dc-access-hero-icon { width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.dc-access-hero-icon .material-symbols-outlined { font-size: 32px; }
+.dc-access-hero-title { margin: 4px 0 0; font-size: 17px; font-weight: 700; color: var(--text); }
+.dc-access-hero-text { margin: 0; max-width: 520px; font-size: 13.5px; line-height: 2; color: var(--text-mute); }
+.dc-access-hero-btn { margin-top: 8px; }
+
+/* compact inline doctor selector in the treatment table */
+.dc-doctor-select { width: auto; min-width: 120px; max-width: 170px; padding: 5px 8px; font-size: 12.5px; }
+
+.dc-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.dc-form-grid .dc-field:has(textarea) { grid-column: 1 / -1; }
+
+.dc-filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.dc-filter-btn {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: background .14s, color .14s, border-color .14s;
+}
+.dc-filter-btn:hover { border-color: var(--primary-softer); color: var(--primary-dark); }
+.dc-filter-btn.active { background: var(--grad-primary); border-color: transparent; color: #fff; box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 30%, transparent); }
+
+.dc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dc-permission-toggle {
+  border: 1.5px solid;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  min-width: 108px;
+  white-space: nowrap;
+  transition: background .14s;
+}
+.dc-permission-toggle:hover:not(:disabled) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.dc-permission-toggle:disabled { cursor: default; opacity: .8; }
+.dc-permissions-table th, .dc-permissions-table td { text-align: center; }
+.dc-permissions-table td:first-child, .dc-permissions-table th:first-child { text-align: right; }
+
+.dc-roles-toolbar { margin-bottom: 14px; }
+.dc-role-add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dc-role-add .dc-input { max-width: 280px; }
+.dc-role-head { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.dc-role-usercount { font-size: 10.5px; color: var(--text-mute); font-weight: 500; }
+.dc-role-head-actions { display: flex; gap: 4px; margin-top: 2px; }
+.dc-role-head-btn { border: 0; background: transparent; color: var(--text-mute); display: flex; padding: 2px; border-radius: 6px; }
+.dc-role-head-btn:hover { background: var(--border-soft); color: var(--primary); }
+.dc-role-head-btn .material-symbols-outlined { font-size: 16px; }
+
+.dc-invoice-preview {
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+.dc-invoice-preview > div { display: flex; justify-content: space-between; color: var(--text-soft); }
+.dc-invoice-preview > div.total { border-top: 1px dashed var(--border); margin-top: 4px; padding-top: 8px; color: var(--text); font-weight: 700; font-size: 13.5px; }
+
+.dc-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.07);
+  color: var(--sidebar-text);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  transition: background .14s, color .14s;
+}
+.dc-theme-toggle:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  display: inline-block;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 720px) {
+  .dc-form-grid { grid-template-columns: 1fr; }
+}
+
+/* Subtle, infrequent "wiggle" for the tooth logo. */
+@keyframes dc-tooth-wiggle {
+  0%, 88%, 100% { transform: rotate(0deg) scale(1); }
+  90% { transform: rotate(-12deg) scale(1.06); }
+  92% { transform: rotate(9deg) scale(1.06); }
+  94% { transform: rotate(-6deg) scale(1.03); }
+  96% { transform: rotate(0deg) scale(1); }
+}
+.dc-tooth-logo {
+  display: inline-flex;
+  transform-origin: 50% 65%;
+  animation: dc-tooth-wiggle 6.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-tooth-logo { animation: none; }
+}
+
+.dc-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 12px;
+  background: var(--panel);
+  flex: 1 1 220px;
+  min-width: 0;
+  transition: border-color .14s, box-shadow .14s;
+}
+.dc-search-bar:focus-within { border-color: var(--primary); box-shadow: var(--ring); }
+.dc-search-bar .material-symbols-outlined { color: var(--text-mute); font-size: 19px; flex-shrink: 0; }
+.dc-search-bar input { border: 0; background: transparent; padding: 8px 0; width: 100%; color: var(--text); }
+.dc-search-bar input:focus { outline: none; }
+
+.dc-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.dc-filter-row .dc-select { width: auto; min-width: 140px; }
+
+.dc-finance-summary-line { font-size: 12px; color: var(--text-mute); margin: -8px 0 14px; }

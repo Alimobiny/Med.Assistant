@@ -1,0 +1,22 @@
+/* «رسید پرداخت» — the finance receipt sheet. Sheet typography/letterhead come
+   from the shared kit (common/PrintLetterhead.css); this file holds the
+   receipt specifics and the finance screen's receipt-mode deny-list. */
+
+.dc-fin-receipt-amount { font-weight: 800; font-size: 14px; }
+
+@media print {
+  /* While a receipt is open (.dc-fin-screen--receipt on the FinanceScreen
+     root) ONLY the receipt prints. print.css already hides the stat cards,
+     tabs, filters and the summary line; here the screen header, the
+     always-mounted report header (.dc-fin-report-head — itself a
+     .dc-print-only block, so this rule must out-specify print.css's
+     `.dc-print-only { display: block !important }`) and the
+     transactions/debtors card go too. Without a receipt open the report
+     prints exactly as before. */
+  .dc-fin-screen--receipt .dc-page-header,
+  .dc-fin-screen--receipt .dc-fin-report-head,
+  .dc-fin-screen--receipt .dc-fin-report {
+    display: none !important;
+  }
+  .dc-fin-receipt-amount { font-size: 13px; }
+}

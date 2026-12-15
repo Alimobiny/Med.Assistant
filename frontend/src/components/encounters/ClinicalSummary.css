@@ -1,0 +1,173 @@
+/* «خلاصهٔ شرح‌حال بیمار» — read-only digest shown in the visit flow. */
+
+.dc-cs {
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+  background: var(--bg, #f7fafb);
+  overflow: hidden;
+}
+
+.dc-cs-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text-soft, #5c6f78);
+  cursor: pointer;
+  text-align: right;
+}
+
+.dc-cs-head strong { flex: 1; color: var(--text, #23313a); font-size: 12.5px; }
+.dc-cs-caret { margin-inline-start: auto; }
+
+.dc-cs-body {
+  padding: 4px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid var(--border-soft, #eef2f4);
+}
+
+.dc-cs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.dc-cs-label {
+  min-width: 92px;
+  font-weight: 700;
+  color: var(--text-soft, #5c6f78);
+}
+
+.dc-cs-value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.dc-cs-value--ok { color: var(--success, #2c8a52); font-weight: 600; }
+.dc-cs-value--danger { color: var(--danger, #cc3d34); }
+.dc-cs-value--muted { color: var(--text-mute, #8a97a0); }
+.dc-cs-value--warn { color: var(--warn, #c2671f); }
+
+.dc-cs-chip {
+  border: 1px solid var(--border, #e5ebee);
+  background: var(--cards, #fff);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+}
+
+.dc-cs-chip--danger {
+  border-color: var(--danger, #cc3d34);
+  background: var(--danger-bg, #fdeceb);
+  color: var(--danger, #cc3d34);
+  font-weight: 700;
+}
+
+/* 036 «علائم حیاتی» — neutral recorded-measurement chips (number + unit).
+   Deliberately NO tone variant exists for these: coloring a value high/low
+   would be an inference the software must not make. */
+.dc-cs-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.dc-cs-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-mute, #8a97a0);
+  border-top: 1px dashed var(--border-soft, #eef2f4);
+  padding-top: 7px;
+}
+
+.dc-cs--limited {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border, #e5ebee);
+  border-radius: 10px;
+  color: var(--text-mute, #8a97a0);
+  font-size: 12px;
+}
+
+/* Orders & results inside the encounter detail modal. */
+.dc-enc-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-enc-order {
+  border: 1px solid var(--border, #e5ebee);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.dc-enc-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dc-enc-order-note {
+  color: var(--text-mute, #8a97a0);
+  font-size: 12px;
+  margin: 0;
+}
+
+.dc-enc-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dc-enc-results li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg, #f7fafb);
+}
+
+.dc-enc-results li.abnormal {
+  background: var(--danger-bg, #fdeceb);
+}
+
+.dc-enc-res-text {
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+.dc-enc-res-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dc-enc-res-meta small {
+  color: var(--text-mute, #8a97a0);
+  font-size: 11px;
+}

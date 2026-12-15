@@ -1,0 +1,163 @@
+.dc-staff-card { position: relative; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+/* header: avatar · name/role · status */
+.dc-staff-head { display: flex; align-items: center; gap: 12px; }
+.dc-staff-head-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.dc-staff-head-info strong { font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-staff-role { color: var(--text-mute); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-staff-head .dc-badge { flex-shrink: 0; }
+
+.dc-staff-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-staff-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+.dc-staff-tag span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-staff-tag .material-symbols-outlined { font-size: 15px; color: var(--text-mute); flex-shrink: 0; }
+
+/* stats grouped in one quiet panel so they read as a block, not loose lines */
+.dc-staff-stats {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+.dc-staff-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-size: 12.5px; min-height: 34px; padding: 4px 0;
+}
+.dc-staff-row + .dc-staff-row { border-top: 1px dashed var(--border-soft); }
+.dc-staff-row > span:first-child { color: var(--text-mute); flex-shrink: 0; }
+.dc-staff-row > span:last-child, .dc-staff-row > b { font-weight: 700; text-align: end; }
+.dc-staff-perf { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.dc-staff-perf-bar { width: 60px; height: 6px; background: var(--border-soft); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+.dc-staff-perf-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--primary)); }
+
+/* login account: a clean stacked mini-panel (was a cramped one-line row) */
+.dc-staff-login-btn { width: 100%; justify-content: center; }
+.dc-staff-account {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--success-bg);
+  border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+}
+.dc-staff-account-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dc-staff-account-title {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 800; color: var(--success);
+}
+.dc-staff-account-title .material-symbols-outlined { font-size: 17px; }
+.dc-staff-account-head .dc-btn-icon { background: transparent; border-color: color-mix(in srgb, var(--success) 30%, transparent); color: var(--success); }
+.dc-staff-account-head .dc-btn-icon:hover { background: color-mix(in srgb, var(--success) 14%, transparent); }
+.dc-staff-account-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 12px; min-height: 30px;
+}
+.dc-staff-account-row > span { color: var(--text-soft); flex-shrink: 0; }
+.dc-staff-account-row > b { font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dc-staff-card-actions { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
+.dc-staff-msg-btn { margin-inline-end: auto; }
+.dc-staff-msg-btn:hover { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-softer); }
+
+/* ---- staff message modal (admin → staff) ---- */
+.dc-msg-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 4px 4px 10px;
+  margin-bottom: 14px;
+}
+.dc-msg-thread .dc-empty { text-align: center; padding: 24px 0; }
+.dc-msg-bubble {
+  align-self: flex-start;
+  max-width: 88%;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-softer);
+  border-radius: 14px;
+  border-start-start-radius: 4px;
+  padding: 10px 13px;
+}
+.dc-msg-bubble p { margin: 0 0 5px; font-size: 13.5px; line-height: 1.9; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.dc-msg-meta {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10.5px; color: var(--text-mute); font-variant-numeric: tabular-nums;
+}
+.dc-msg-tick { font-size: 15px !important; color: var(--text-mute) !important; }
+/* Telegram-style: single gray tick = delivered, double teal tick = seen. */
+.dc-msg-tick.seen { color: var(--primary) !important; }
+.dc-msg-seen { display: block; margin-top: 3px; font-size: 10px; color: var(--primary-dark); font-weight: 600; }
+
+.dc-msg-compose { display: flex; flex-direction: column; gap: 10px; }
+.dc-msg-compose .dc-btn { align-self: flex-start; }
+
+/* ---- staff accounting + leave (ledger) ---- */
+.dc-staff-ledger-btn { width: 100%; justify-content: center; }
+.dc-staff-ledger-btn:hover { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-softer); }
+
+.dc-ledger-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.dc-ledger-stat {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  background: var(--panel-alt);
+}
+.dc-ledger-stat span { font-size: 11.5px; color: var(--text-mute); }
+.dc-ledger-stat b { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dc-ledger-stat.sev-danger b { color: var(--danger); }
+.dc-ledger-stat.sev-success b { color: var(--success); }
+.dc-ledger-stat.sev-warn b { color: var(--warn); }
+/* the net take-home spans the row and stands out */
+.dc-ledger-net {
+  grid-column: 1 / -1;
+  flex-direction: row; align-items: center; justify-content: space-between;
+  background: var(--primary-soft); border-color: var(--primary-softer);
+}
+.dc-ledger-net b { font-size: 17px; color: var(--primary-dark); }
+
+.dc-ledger-form { border-top: 1px dashed var(--border-soft); padding-top: 14px; margin-bottom: 14px; }
+.dc-ledger-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dc-ledger-kind {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--panel);
+  color: var(--text-soft); font-size: 12.5px; font-weight: 600;
+}
+.dc-ledger-kind .material-symbols-outlined { font-size: 16px; }
+.dc-ledger-kind.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+.dc-ledger-inputs { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; gap: 8px; align-items: start; }
+@media (max-width: 560px) { .dc-ledger-inputs { grid-template-columns: 1fr; } }
+
+.dc-ledger-list { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow-y: auto; }
+.dc-ledger-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-soft); border-radius: 10px;
+  background: var(--panel-alt);
+}
+.dc-ledger-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dc-ledger-row-main b { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dc-ledger-row-main small { font-size: 11.5px; color: var(--text-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-ledger-row-date { font-size: 11.5px; color: var(--text-mute); white-space: nowrap; flex-shrink: 0; }

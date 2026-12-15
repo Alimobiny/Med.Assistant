@@ -1,0 +1,32 @@
+/* DictateButton — recording pulse + upload spinner (Material Symbols icons).
+   Kept local to the component: the app has no shared spinner class yet and
+   these two states exist nowhere else. */
+
+/* Live take: the stop icon breathes while audio is being captured. */
+.dc-dictate-recording {
+  color: #d32f2f;
+  animation: dc-dictate-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes dc-dictate-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* Upload in flight: a rotating progress ring (progress_activity glyph). */
+.dc-dictate-spin {
+  animation: dc-dictate-rotate 0.9s linear infinite;
+}
+
+@keyframes dc-dictate-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* First-use disclosure caption sits beside the mic, not under it — the row
+   of quick actions must not jump in height while the caption is visible. */
+.dc-dictate-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,88 @@
+.dc-insurer-group-title { font-size: 13.5px; color: var(--text-soft); margin: 6px 2px 12px; font-weight: 700; }
+.dc-insurer-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-bottom: 18px; }
+
+.dc-insurer-card {
+  position: relative;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .12s;
+}
+.dc-insurer-card:hover { transform: translateY(-2px); border-color: var(--primary-softer); }
+.dc-insurer-card.inactive { opacity: .6; }
+.dc-insurer-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+.dc-insurer-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dc-insurer-card strong { font-size: 14px; }
+.dc-insurer-card span { font-size: 12px; color: var(--text-mute); }
+.dc-insurer-coverage { color: var(--primary-dark) !important; font-weight: 700; }
+.dc-insurer-actions { display: flex; gap: 6px; margin-top: 12px; }
+
+.dc-ceiling-bar { height: 7px; background: var(--border-soft); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.dc-ceiling-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--primary)); }
+
+/* Quick-pick chips of common insurers in the new-insurer modal */
+.dc-preset-pick { margin-bottom: 18px; }
+.dc-preset-pick-label { font-size: 12.5px; font-weight: 600; color: var(--text-soft); display: block; margin-bottom: 8px; }
+.dc-preset-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.dc-preset-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+.dc-preset-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* Insurer detail modal */
+.dc-insurer-detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.dc-insurer-detail-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.dc-insurer-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.dc-insurer-detail-grid > div { display: flex; flex-direction: column; gap: 2px; border-bottom: 1px dashed var(--border-soft); padding-bottom: 8px; }
+.dc-insurer-detail-grid span { font-size: 11.5px; color: var(--text-mute); }
+.dc-insurer-detail-grid strong { font-size: 13px; }
+
+/* Claim form hints */
+.dc-claim-hint { margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+.dc-claim-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.dc-claim-warn .material-symbols-outlined { font-size: 18px; }
+.dc-claim-ceiling {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+.dc-claim-ceiling strong { font-weight: 800; }

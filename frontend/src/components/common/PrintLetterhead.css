@@ -1,0 +1,159 @@
+/* «سربرگ و برگهٔ چاپی» — the shared print kit (PrintLetterhead.jsx).
+   The letterhead and document primitives below style BOTH the on-screen
+   paper preview (.dc-doc-paper) and the printed sheet (.dc-doc-sheet, a
+   .dc-print-only block — see styles/print.css). Ink colours are explicit
+   (#000 on #fff), never theme variables: a sheet is paper in every theme and
+   must stay toner-friendly and photocopier-safe. Each screen's own deny-list
+   (which of ITS sections disappear on paper) lives next to its sheet. */
+
+/* ---- Letterhead ---- */
+.dc-letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1.5pt solid #000;
+  color: #000;
+}
+.dc-letterhead-clinic { min-width: 0; }
+.dc-letterhead-name { font-size: 16px; font-weight: 800; }
+.dc-letterhead-line { font-size: 11px; margin-top: 3px; }
+/* Document title + date sit at the visual LEFT (the flex end in RTL). */
+.dc-letterhead-doc { flex-shrink: 0; text-align: end; }
+.dc-letterhead-title { font-size: 17px; font-weight: 800; }
+.dc-letterhead-date,
+.dc-letterhead-meta { font-size: 11px; margin-top: 3px; }
+.dc-letterhead-app { font-size: 9.5px; margin-top: 3px; color: #444; }
+
+/* ---- Document body primitives ---- */
+.dc-doc-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+.dc-doc-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 14px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 0.5pt solid #999;
+}
+.dc-doc-text { font-size: 13px; line-height: 2.1; white-space: pre-wrap; margin: 0 0 10px; }
+.dc-doc-note { font-size: 10.5px; color: #333; margin: 8px 0 0; }
+.dc-doc-list { margin: 0; padding-inline-start: 18px; font-size: 12px; line-height: 1.9; }
+.dc-doc-muted { color: #555; font-size: 12px; }
+/* A clinician-recorded flag (never computed): plain bold ink in a thin box,
+   readable in greyscale. */
+.dc-doc-flag {
+  display: inline-block;
+  border: 1pt solid #000;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* Signer + the blank stamp box at the visual LEFT of the RTL row. */
+.dc-doc-sign {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 26px;
+}
+.dc-doc-signer { font-size: 12.5px; }
+.dc-doc-signer-label { color: #333; margin-inline-end: 6px; }
+.dc-doc-signer-blank {
+  display: inline-block;
+  vertical-align: bottom;
+  width: 50mm;
+  height: 1.3em;
+  border-bottom: 1pt dotted #000;
+}
+.dc-doc-stamp {
+  flex-shrink: 0;
+  width: 45mm;
+  height: 20mm;
+  border: 1pt dashed #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #333;
+}
+.dc-doc-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 5px;
+  border-top: 0.5pt solid #999;
+  font-size: 9.5px;
+  color: #333;
+}
+
+/* ---- On-screen panel (never printed) ---- */
+.dc-doc-panel { padding: 16px 18px; margin-bottom: 18px; }
+.dc-doc-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.dc-doc-panel-head h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+.dc-doc-panel-head h3 .material-symbols-outlined { color: var(--primary); font-size: 20px; }
+.dc-doc-panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dc-doc-panel-editor { margin-bottom: 4px; }
+
+/* WYSIWYG paper preview: always black on white, whatever the app theme. */
+.dc-doc-paper {
+  background: #fff;
+  color: #000;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  padding: 18px 22px;
+  max-width: 190mm;
+  margin: 0 auto;
+  font-size: 13px;
+  overflow-x: auto;
+}
+.dc-doc-paper .dc-table th,
+.dc-doc-paper .dc-table td {
+  color: #000;
+  background: #fff;
+  border: 1px solid #bbb;
+  padding: 6px 8px;
+  white-space: normal;
+}
+.dc-doc-paper .dc-table thead th { background: #f0f0f0; }
+.dc-doc-paper .dc-table tbody tr:hover { background: transparent; }
+
+/* Key/value table (receipt fields, demographics): label column in bold. */
+.dc-doc-kv th { width: 34%; text-align: start; font-weight: 700; }
+
+@media print {
+  /* The on-screen panel never reaches paper; only its .dc-doc-sheet twin. */
+  .dc-doc-panel { display: none !important; }
+
+  .dc-doc-sheet {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12px;
+    max-width: 190mm;
+    margin: 0 auto;
+  }
+  .dc-doc-sheet .dc-table { font-size: 11px !important; }
+  .dc-doc-sheet .dc-table td { color: #000 !important; }
+  /* Keep a section title with its content and the signer with its box. */
+  .dc-doc-sheet .dc-doc-section-title { break-after: avoid; }
+  .dc-doc-sheet .dc-doc-sign,
+  .dc-doc-sheet .dc-doc-foot { break-inside: avoid; }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- فونت‌ها (Vazirmatn + Material Symbols Outlined) به‌صورت محلی از
+       /fonts سرو می‌شوند (M11.2) — @font-face در src/styles/fonts.css؛
+       مطب ممکن است اینترنت نداشته باشد، پس هیچ لینک CDNای اینجا نیست. -->
+  <!-- PWA (M14): این متاها «امروز» روی iOS کار می‌کنند (Add to Home Screen با
+       manifest + آیکون‌های اپل، بدون Service Worker)؛ نصب کامل اندروید (
+       قبل از A2HS) به Secure Context نیاز دارد — با TLSِ M12 روی شبکهٔ مطب،
+       ثبت sw.js خودکار روشن می‌شود (گیت‌ها در src/pwa.js). مانیفست پیش‌فرض
+       پرسنل است؛ src/pwa.js در مسیرهای /portal آن را با portal.webmanifest
+       و theme-color پرتال عوض می‌کند. -->
+  <link rel="icon" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0e9aae" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="دستیار پزشکی" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>دستیار پزشکی — سامانه مدیریت مطب</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

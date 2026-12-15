@@ -1,0 +1,290 @@
+/* دارونامه (M15) — the pharmacopoeia reference screen. dc-* tokens only,
+   RTL-native like every screen in the app. */
+
+.dc-pharm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dc-pharm-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-muted, #667);
+  font-size: 0.85rem;
+}
+
+.dc-pharm-note--foot {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px dashed var(--border, #ccd);
+  padding-top: 10px;
+}
+
+.dc-pharm-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-pharm-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dc-pharm-chip {
+  border: 1px solid var(--border, #ccd);
+  background: var(--card, #fff);
+  color: var(--text, #223);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dc-pharm-chip--active {
+  background: var(--primary, #0e9aae);
+  border-color: var(--primary, #0e9aae);
+  color: #fff;
+}
+
+.dc-pharm-empty {
+  color: var(--text-muted, #667);
+  padding: 22px 4px;
+  text-align: center;
+}
+
+.dc-pharm-empty--error {
+  color: var(--danger, #c33);
+}
+
+.dc-pharm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.dc-pharm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+  padding: 12px;
+  border: 1px solid var(--border, #ccd);
+  border-radius: var(--radius, 10px);
+  background: var(--card, #fff);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text, #223);
+}
+
+.dc-pharm-card:hover {
+  border-color: var(--primary, #0e9aae);
+}
+
+.dc-pharm-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dc-pharm-card__name {
+  font-weight: 700;
+}
+
+.dc-pharm-card__class {
+  font-size: 0.75rem;
+  color: var(--text-muted, #667);
+  white-space: nowrap;
+}
+
+.dc-pharm-card__ind {
+  font-size: 0.8rem;
+  color: var(--text-muted, #667);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dc-pharm-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dc-pharm-badge {
+  font-size: 0.7rem;
+  border-radius: 6px;
+  padding: 2px 7px;
+  background: color-mix(in srgb, var(--primary, #0e9aae) 12%, transparent);
+  color: var(--text, #223);
+}
+
+.dc-pharm-badge--x {
+  background: color-mix(in srgb, var(--danger, #c33) 15%, transparent);
+  color: var(--danger, #c33);
+  font-weight: 700;
+}
+
+.dc-pharm-badge--major {
+  background: color-mix(in srgb, #e08a1e 18%, transparent);
+  color: #9a5b00;
+}
+
+.dc-pharm-badge--fx {
+  background: color-mix(in srgb, var(--accent, #1fc9ac) 16%, transparent);
+}
+
+/* --- detail ---------------------------------------------------------------- */
+
+.dc-pharm-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-pharm-section {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-pharm-section h3 {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+}
+
+.dc-pharm-section p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.dc-pharm-fx strong {
+  margin-inline-end: 6px;
+}
+
+.dc-pharm-fx--serious span {
+  color: var(--danger, #c33);
+}
+
+.dc-pharm-src {
+  color: var(--text-muted, #667);
+  font-size: 0.78rem;
+}
+
+.dc-pharm-inters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-pharm-inter {
+  border: 1px solid var(--border, #ccd);
+  border-inline-start-width: 4px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dc-pharm-inter p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.dc-pharm-inter__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.dc-pharm-sev {
+  font-weight: 700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.dc-pharm-sev--x {
+  border-color: var(--danger, #c33);
+}
+
+.dc-pharm-sev--x .dc-pharm-sev {
+  color: var(--danger, #c33);
+}
+
+.dc-pharm-sev--major {
+  border-color: #e08a1e;
+}
+
+.dc-pharm-sev--major .dc-pharm-sev {
+  color: #9a5b00;
+}
+
+.dc-pharm-sev--moderate {
+  border-color: var(--primary, #0e9aae);
+}
+
+.dc-pharm-sev--minor {
+  border-color: var(--border, #ccd);
+}
+
+.dc-pharm-other {
+  font-weight: 600;
+}
+
+.dc-pharm-other small {
+  color: var(--text-muted, #667);
+  font-weight: 400;
+}
+
+.dc-pharm-advice {
+  color: var(--text, #223);
+}
+
+.dc-pharm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dc-pharm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--primary, #0e9aae);
+  text-decoration: none;
+  border: 1px solid var(--border, #ccd);
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.dc-pharm-link:hover {
+  border-color: var(--primary, #0e9aae);
+}
+
+.dc-pharm-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: var(--primary, #0e9aae);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 0;
+}

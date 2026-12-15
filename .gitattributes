@@ -1,0 +1,8 @@
+# Shell scripts must keep LF endings regardless of the checkout platform. A
+# CRLF script fails on Linux with "bad interpreter: /usr/bin/env bash^M", which
+# is a confusing way to discover that git rewrote your line endings on Windows.
+*.sh text eol=lf
+
+# Same reasoning: these are consumed by Linux tooling, never by Notepad.
+Dockerfile text eol=lf
+*.yml text eol=lf

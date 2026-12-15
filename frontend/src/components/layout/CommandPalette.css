@@ -1,0 +1,152 @@
+/* پالت فرمان سراسری (Ctrl+K) — M11/WS4. فقط متغیرهای CSS موجود؛ dc-prefixed؛
+   RTL (مثل بقیهٔ برنامه با logical properties). */
+
+.dc-cpalette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200; /* بالاتر از مودال‌های عادی (1000) و سایدبار (200) */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 20px 20px;
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: dc-cpalette-fade .14s ease;
+}
+@keyframes dc-cpalette-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.dc-cpalette {
+  width: 100%;
+  max-width: 560px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: dc-cpalette-pop .16s cubic-bezier(.2, .8, .3, 1);
+}
+@keyframes dc-cpalette-pop { from { transform: translateY(-8px) scale(.985); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.dc-cpalette-inputrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.dc-cpalette-inputrow .material-symbols-outlined { font-size: 20px; color: var(--text-mute); }
+.dc-cpalette-inputrow input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.dc-cpalette-inputrow input::placeholder { color: var(--text-mute); }
+
+.dc-cpalette-kbd,
+.dc-cpalette-foot kbd {
+  direction: ltr;
+  font-family: var(--mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-mute);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+}
+
+.dc-cpalette-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.dc-cpalette-section + .dc-cpalette-section { margin-top: 6px; }
+
+.dc-cpalette-section-title {
+  padding: 7px 10px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--text-mute);
+}
+
+.dc-cpalette-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.dc-cpalette-item .material-symbols-outlined { font-size: 19px; color: var(--text-mute); }
+.dc-cpalette-item:hover,
+.dc-cpalette-item.active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.dc-cpalette-item.active .material-symbols-outlined,
+.dc-cpalette-item:hover .material-symbols-outlined { color: var(--primary); }
+
+.dc-cpalette-item-label {
+  flex-shrink: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-cpalette-item-meta {
+  margin-inline-start: auto;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr; /* شمارهٔ تماس/کد لاتین را خوانا نگه می‌دارد؛ متن فارسی هم درست می‌نشیند */
+  text-align: end;
+}
+
+.dc-cpalette-hint {
+  padding: 10px 11px;
+  font-size: 12.5px;
+  color: var(--text-mute);
+}
+.dc-cpalette-hint--err { color: var(--danger, #cc3d34); }
+
+.dc-cpalette-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-mute);
+}
+.dc-cpalette-foot span { display: inline-flex; align-items: center; gap: 4px; }
+
+@media (max-width: 480px) {
+  .dc-cpalette-overlay { padding: 0; align-items: flex-end; }
+  .dc-cpalette { max-height: 88dvh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .dc-cpalette-foot { display: none; }
+}

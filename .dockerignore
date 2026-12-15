@@ -1,0 +1,11 @@
+# keep the build context small and never bake these in
+**/node_modules
+frontend/dist
+.git
+.github
+legacy
+*.md
+
+# NEVER bake real patient data / secrets into the image. The container starts
+# fresh and auto-seeds SAMPLE (fake) data on boot instead.
+backend/data/
